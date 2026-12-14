@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "nama": "Kos Putra Garuda Bhamada",
+    "tipe": "Putra",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 25,
+    "harga": {
+      "jam": 20000,
+      "bulan": 680000,
+      "tahun": 7400000
+    },
+    "sisaKamar": 4,
+    "rating": 4.9,
+    "fasilitas": ["WiFi 100 Mbps", "Kasur Springbed", "Lemari 2 Pintu", "Parkir Motor Luas", "Dapur Bersama"],
+    "pemilik": "Bapak Bambang Soetmodjo (0812-2233-9880)",
+    "alamat": "Jl. Cut Nyak Dien No. 14, Kalisapu, Slawi",
+    "deskripsi": "Promo Awal Semester! Diskon 25% untuk 4 pendaftar pertama, hanya 3 menit jalan kaki ke kampus.",
+    "gambar": "./assets/foto-kos-1.avif"
+  },
+  {
+    "id": 2,
+    "nama": "Griya Kost Jati Asih",
+    "tipe": "Campur",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": null,
+      "bulan": 950000,
+      "tahun": 10200000
+    },
+    "sisaKamar": 2,
+    "rating": 4.9,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "WiFi 100 Mbps", "Smart Lock", "Parkir Motor", "CCTV 24 Jam"],
+    "pemilik": "Ibu Siti Aminah (0812-2333-1280)",
+    "alamat": "Jl. Cut Nyak Dien No. 03, Kalisapu, Slawi",
+    "deskripsi": "Bangunan baru minimalis dengan akses kunci pintar dan keamanan CCTV 24 jam penuh.",
+    "gambar": "./assets/foto-kos-2.avif"
+  },
+  {
+    "id": 3,
+    "nama": "Kos Putri Melati Asri",
+    "tipe": "Putri",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 15,
+    "harga": {
+      "jam": null,
+      "bulan": 820000,
+      "tahun": 8900000
+    },
+    "sisaKamar": 3,
+    "rating": 4.8,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Kulkas Bersama", "Dapur Lengkap", "CCTV 24 Jam"],
+    "pemilik": "Ibu Ratna Sari (0857-4411-2299)",
+    "alamat": "Jl. Ahmad Yani No. 28, Procot, Slawi",
+    "deskripsi": "Khusus mahasiswi dengan lingkungan tenang dan bersih, dekat Alun-Alun Slawi.",
+    "gambar": "./assets/foto-kos-3.avif"
+  },
+  {
+    "id": 4,
+    "nama": "Villa Kos Merapi Executive",
+    "tipe": "Campur",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 35,
+    "harga": {
+      "jam": 45000,
+      "bulan": 1750000,
+      "tahun": 19000000
+    },
+    "sisaKamar": 5,
+    "rating": 5.0,
+    "fasilitas": ["AC", "Smart TV", "Water Heater", "Kamar Mandi Dalam", "WiFi 100 Mbps", "Parkir Mobil & Motor"],
+    "pemilik": "Bapak Ahmad Ramedon (0852-3401-0299)",
+    "alamat": "Jl. Sri Budi Hartono No. 09, Procot, Slawi",
+    "deskripsi": "Hunian kos eksklusif bergaya modern, melayani transit harian/per jam maupun bulanan.",
+    "gambar": "./assets/foto-kos-4.avif"
+  },
+  {
+    "id": 5,
+    "nama": "Kos Putra Kopdes Sentosa",
+    "tipe": "Putra",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 25000,
+      "bulan": 720000,
+      "tahun": 7900000
+    },
+    "sisaKamar": 2,
+    "rating": 4.8,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Meja Belajar", "CCTV 24 Jam", "Parkir Motor"],
+    "pemilik": "Ibu Sayuti Melik (0823-0002-1234)",
+    "alamat": "Jl. Budi Oetomo No. 13, Procot, Slawi",
+    "deskripsi": "Suasana tenang untuk belajar, gratis air mineral galon isi ulang setiap minggu.",
+    "gambar": "./assets/foto-kos-5.avif"
+  },
+  {
+    "id": 6,
+    "nama": "Bhamada Student Residence",
+    "tipe": "Putra",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 10,
+    "harga": {
+      "jam": 20000,
+      "bulan": 650000,
+      "tahun": 7100000
+    },
+    "sisaKamar": 4,
+    "rating": 4.7,
+    "fasilitas": ["WiFi", "Kasur & Lemari", "Parkir Motor", "Listrik Termasuk", "Ruang Santai"],
+    "pemilik": "Bapak Hendra Kusuma (0813-4567-8910)",
+    "alamat": "Jl. Dr. Soetomo No. 11, Kalisapu, Slawi",
+    "deskripsi": "Hanya 200 meter dari gerbang Universitas Bhamada Slawi, bebas banjir dan akses 24 jam.",
+    "gambar": "./assets/foto-kos-6.avif"
+  },
+  {
+    "id": 7,
+    "nama": "Kos Putri Anggrek Residence",
+    "tipe": "Putri",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 20,
+    "harga": {
+      "jam": null,
+      "bulan": 920000,
+      "tahun": 10000000
+    },
+    "sisaKamar": 3,
+    "rating": 4.9,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Area Jemur Luas"],
+    "pemilik": "Ibu Nurul Hidayah (0856-7788-9900)",
+    "alamat": "Jl. Gajah Mada No. 42, Kalisapu, Slawi",
+    "deskripsi": "Bangunan 2 lantai bersih khusus mahasiswi dengan balkon jemuran dan ruang tamu nyaman.",
+    "gambar": "./assets/foto-kos-7.avif"
+  },
+  {
+    "id": 8,
+    "nama": "Griya Mahasiswa Pakembaran",
+    "tipe": "Putra",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 20000,
+      "bulan": 600000,
+      "tahun": 6600000
+    },
+    "sisaKamar": 5,
+    "rating": 4.6,
+    "fasilitas": ["WiFi", "Kasur Busa Tebal", "Lemari", "Parkir Motor", "Dapur Bersama"],
+    "pemilik": "Bapak Slamet Riyadi (0821-3344-5566)",
+    "alamat": "Jl. Merpati No. 17, Pakembaran, Slawi",
+    "deskripsi": "Kos ekonomis ramah kantong mahasiswa, dekat pusat kuliner malam dan fotokopi.",
+    "gambar": "./assets/foto-kos-8.avif"
+  },
+  {
+    "id": 9,
+    "nama": "Kos Putri Safira Platinum",
+    "tipe": "Putri",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 25,
+    "harga": {
+      "jam": null,
+      "bulan": 1150000,
+      "tahun": 12500000
+    },
+    "sisaKamar": 2,
+    "rating": 4.9,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "Water Heater", "WiFi 100 Mbps", "Mesin Cuci", "CCTV 24 Jam"],
+    "pemilik": "Ibu Dewi Lestari (0878-9012-3456)",
+    "alamat": "Jl. Profesor Muhammad Yamin No. 8, Pakembaran, Slawi",
+    "deskripsi": "Fasilitas lengkap siap huni dengan mesin cuci gratis pakai dan dekat RSUD Dr. Soeselo.",
+    "gambar": "./assets/foto-kos-9.avif"
+  },
+  {
+    "id": 10,
+    "nama": "Kos Campur Harmoni Kagok",
+    "tipe": "Campur",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 30000,
+      "bulan": 780000,
+      "tahun": 8500000
+    },
+    "sisaKamar": 4,
+    "rating": 4.7,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Parkir Motor", "Token Listrik Pribadi"],
+    "pemilik": "Mas Rian Pratama (0819-2345-6789)",
+    "alamat": "Jl. Mayjen Sutoyo No. 25, Kagok, Slawi",
+    "deskripsi": "Cocok untuk mahasiswa tingkat akhir maupun karyawan, akses gerbang 24 jam.",
+    "gambar": "./assets/foto-kos-10.avif"
+  },
+  {
+    "id": 11,
+    "nama": "Kos Putra Nusantara Slawi",
+    "tipe": "Putra",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 15,
+    "harga": {
+      "jam": null,
+      "bulan": 580000,
+      "tahun": 6300000
+    },
+    "sisaKamar": 6,
+    "rating": 4.5,
+    "fasilitas": ["WiFi", "Kasur & Lemari", "Parkir Motor", "Listrik & Air Termasuk"],
+    "pemilik": "Bapak Agus Salim (0852-1122-3344)",
+    "alamat": "Jl. AIP KS Tubun No. 30, Slawi Wetan, Slawi",
+    "deskripsi": "Harga sudah termasuk listrik dan air bersih, dekat terminal dan pasar Slawi.",
+    "gambar": "./assets/foto-kos-11.avif"
+  },
+  {
+    "id": 12,
+    "nama": "Kos Putri Mawar Kartini",
+    "tipe": "Putri",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": null,
+      "bulan": 850000,
+      "tahun": 9200000
+    },
+    "sisaKamar": 1,
+    "rating": 4.8,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Mesin Cuci", "CCTV 24 Jam"],
+    "pemilik": "Ibu Endang Susilowati (0812-8877-6655)",
+    "alamat": "Jl. Kartini No. 19, Slawi Kulon, Slawi",
+    "deskripsi": "Tersisa 1 kamar terakhir! Lingkungan asri, bersih, dan penjaga ramah.",
+    "gambar": "./assets/foto-kos-12.avif"
+  },
+  {
+    "id": 13,
+    "nama": "Trisanja Executive Kost",
+    "tipe": "Campur",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 30,
+    "harga": {
+      "jam": 45000,
+      "bulan": 1450000,
+      "tahun": 15800000
+    },
+    "sisaKamar": 4,
+    "rating": 4.9,
+    "fasilitas": ["AC", "Smart TV", "Kamar Mandi Dalam", "WiFi 100 Mbps", "Parkiran Luas", "CCTV 24 Jam"],
+    "pemilik": "Bapak Wijaya Kusuma (0811-2233-4455)",
+    "alamat": "Jl. Jenderal Sudirman No. 55, Slawi",
+    "deskripsi": "Lokasi strategis di jalur utama Slawi, melayani sewa per jam, bulanan, dan tahunan.",
+    "gambar": "./assets/foto-kos-13.avif"
+  },
+  {
+    "id": 14,
+    "nama": "Kos Putra Hanggawana",
+    "tipe": "Putra",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 20000,
+      "bulan": 700000,
+      "tahun": 7700000
+    },
+    "sisaKamar": 3,
+    "rating": 4.7,
+    "fasilitas": ["WiFi", "Kasur & Lemari", "Parkir Motor", "Kulkas Bersama", "Dapur"],
+    "pemilik": "Bapak Darmawan (0857-6655-4433)",
+    "alamat": "Jl. Imam Bonjol No. 12, Procot, Slawi",
+    "deskripsi": "Selangkah ke Alun-Alun Hanggawana Slawi dan pusat jajanan mahasiswa.",
+    "gambar": "./assets/foto-kos-14.avif"
+  },
+  {
+    "id": 15,
+    "nama": "Kos Putri Cendana Garden",
+    "tipe": "Putri",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 10,
+    "harga": {
+      "jam": null,
+      "bulan": 760000,
+      "tahun": 8300000
+    },
+    "sisaKamar": 4,
+    "rating": 4.8,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Taman", "Dapur Bersama"],
+    "pemilik": "Ibu Sri Wahyuni (0822-9988-7766)",
+    "alamat": "Jl. Cut Nyak Dien Gg. Melati No. 7, Kalisapu, Slawi",
+    "deskripsi": "Sirkulasi udara kamar sejuk dengan jendela menghadap taman dalam.",
+    "gambar": "./assets/foto-kos-15.avif"
+  },
+  {
+    "id": 16,
+    "nama": "Kos Putra Kalisapu Smart",
+    "tipe": "Putra",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 20,
+    "harga": {
+      "jam": null,
+      "bulan": 670000,
+      "tahun": 7300000
+    },
+    "sisaKamar": 5,
+    "rating": 4.6,
+    "fasilitas": ["WiFi 100 Mbps", "Meja Belajar", "Kasur & Lemari", "Parkir Motor", "Ruang Diskusi"],
+    "pemilik": "Bapak Edi Purwanto (0813-7744-1122)",
+    "alamat": "Jl. Raya Kalisapu No. 88, Kalisapu, Slawi",
+    "deskripsi": "Dilengkapi ruang belajar bersama dengan meja panjang dan WiFi kencang untuk nugas.",
+    "gambar": "./assets/foto-kos-16.avif"
+  },
+  {
+    "id": 17,
+    "nama": "Griya Slawi Pusat Kost",
+    "tipe": "Campur",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 30000,
+      "bulan": 900000,
+      "tahun": 9800000
+    },
+    "sisaKamar": 2,
+    "rating": 4.8,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Parkir Motor"],
+    "pemilik": "Ibu Indah Permata (0877-3322-1100)",
+    "alamat": "Jl. KH Wahid Hasyim No. 40, Slawi",
+    "deskripsi": "Dekat perkantoran Pemkab Tegal, minimarket 24 jam, dan ATM center.",
+    "gambar": "./assets/foto-kos-17.avif"
+  },
+  {
+    "id": 18,
+    "nama": "Kos Putri Azzahra Syariah",
+    "tipe": "Putri",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 15,
+    "harga": {
+      "jam": null,
+      "bulan": 800000,
+      "tahun": 8800000
+    },
+    "sisaKamar": 3,
+    "rating": 4.9,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Mushola", "CCTV 24 Jam"],
+    "pemilik": "Ibu Fatimah Azzahra (0858-4455-6677)",
+    "alamat": "Jl. Hos Cokroaminoto No. 16, Slawi",
+    "deskripsi": "Kos putri bernuansa islami, bersih, rapi, dan tersedia mushola bersama.",
+    "gambar": "./assets/foto-kos-18.avif"
+  },
+  {
+    "id": 19,
+    "nama": "Kos Putra Suprapto Slawi",
+    "tipe": "Putra",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 25000,
+      "bulan": 690000,
+      "tahun": 7500000
+    },
+    "sisaKamar": 4,
+    "rating": 4.7,
+    "fasilitas": ["WiFi", "Kasur & Lemari", "Parkir Motor", "Dapur Bersama"],
+    "pemilik": "Bapak Eko Prasetyo (0821-1100-2299)",
+    "alamat": "Jl. Letjen Suprapto No. 23, Slawi",
+    "deskripsi": "Akses mudah ke jalan raya Tegal-Purwokerto, dekat warung makan mahasiswa.",
+    "gambar": "./assets/foto-kos-19.avif"
+  },
+  {
+    "id": 20,
+    "nama": "Taman Asri Residence Slawi",
+    "tipe": "Campur",
+    "kota": "Slawi",
+    "kampus": "Universitas Bhamada Slawi",
+    "diskonPersen": 25,
+    "harga": {
+      "jam": null,
+      "bulan": 1180000,
+      "tahun": 12900000
+    },
+    "sisaKamar": 3,
+    "rating": 4.9,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Parkir Mobil & Motor", "Taman"],
+    "pemilik": "Bapak Handoko (0812-5544-3322)",
+    "alamat": "Jl. Flores No. 9, Slawi",
+    "deskripsi": "Halaman luas dengan taman hijau yang sejuk dan area parkir luas.",
+    "gambar": "./assets/foto-kos-20.avif"
+  },
+  {
+    "id": 21,
+    "nama": "Griya Mahasiswa Mataram",
+    "tipe": "Putra",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 20,
+    "harga": {
+      "jam": 25000,
+      "bulan": 820000,
+      "tahun": 8900000
+    },
+    "sisaKamar": 5,
+    "rating": 4.8,
+    "fasilitas": ["WiFi 100 Mbps", "Kamar Mandi Dalam", "Kasur & Lemari", "Parkir Motor"],
+    "pemilik": "Mas Dimas Saputra (0813-2233-4455)",
+    "alamat": "Jl. Mataram No. 88, Pesurungan Lor, Kota Tegal",
+    "deskripsi": "Lokasi sangat strategis dekat kampus Universitas Harkat Negeri dan Terminal Tegal.",
+    "gambar": "./assets/foto-kos-21.avif"
+  },
+  {
+    "id": 22,
+    "nama": "Kos Putri Anggrek Mintaragen",
+    "tipe": "Putri",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": null,
+      "bulan": 1100000,
+      "tahun": 12000000
+    },
+    "sisaKamar": 2,
+    "rating": 4.9,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "Water Heater", "WiFi", "CCTV 24 Jam"],
+    "pemilik": "Ibu Rina Kartika (0878-1122-3344)",
+    "alamat": "Jl. Halmahera No. 21, Mintaragen, Kota Tegal",
+    "deskripsi": "Kos eksklusif nyaman dan aman untuk mahasiswi Universitas Harkat Negeri Tegal.",
+    "gambar": "./assets/foto-kos-22.avif"
+  },
+  {
+    "id": 23,
+    "nama": "Kos Campur Bahari Tegal",
+    "tipe": "Campur",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 15,
+    "harga": {
+      "jam": 25000,
+      "bulan": 740000,
+      "tahun": 8000000
+    },
+    "sisaKamar": 4,
+    "rating": 4.7,
+    "fasilitas": ["WiFi", "Parkir Motor", "Mesin Cuci", "Dapur Bersama"],
+    "pemilik": "Bapak Budi Santoso (0856-4433-2211)",
+    "alamat": "Jl. Dewi Sartika No. 15, Debong Kidul, Kota Tegal",
+    "deskripsi": "Akses mudah jalur utama Tegal-Slawi, tersedia mesin cuci bersama gratis.",
+    "gambar": "./assets/foto-kos-23.avif"
+  },
+  {
+    "id": 24,
+    "nama": "Harkat Campus Residence",
+    "tipe": "Putra",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 30,
+    "harga": {
+      "jam": null,
+      "bulan": 880000,
+      "tahun": 9500000
+    },
+    "sisaKamar": 6,
+    "rating": 4.8,
+    "fasilitas": ["AC", "WiFi 100 Mbps", "Kasur & Lemari", "Parkir Motor", "CCTV 24 Jam"],
+    "pemilik": "Bapak Anton Wijaya (0812-9090-8080)",
+    "alamat": "Jl. Siklepuh Raya No. 14, Mejasem Barat, Tegal",
+    "deskripsi": "Promo mahasiswa baru! Dekat kampus Universitas Harkat Negeri dan RS Mitra Keluarga.",
+    "gambar": "./assets/foto-kos-24.avif"
+  },
+  {
+    "id": 25,
+    "nama": "Kos Putri Rita Mall View",
+    "tipe": "Putri",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 10,
+    "harga": {
+      "jam": null,
+      "bulan": 1220000,
+      "tahun": 13200000
+    },
+    "sisaKamar": 2,
+    "rating": 5.0,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Kulkas Bersama", "CCTV 24 Jam"],
+    "pemilik": "Ibu Yanti Suryani (0819-8877-6655)",
+    "alamat": "Jl. Kolonel Sugiono No. 50, Kemandungan, Kota Tegal",
+    "deskripsi": "Berseberangan langsung dengan Rita SuperMall Tegal dan Transmart, keamanan 24 jam.",
+    "gambar": "./assets/foto-kos-25.avif"
+  },
+  {
+    "id": 26,
+    "nama": "Kos Putra Pantura Tegal",
+    "tipe": "Putra",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 20000,
+      "bulan": 640000,
+      "tahun": 6900000
+    },
+    "sisaKamar": 5,
+    "rating": 4.6,
+    "fasilitas": ["WiFi", "Kasur & Lemari", "Parkir Motor", "Listrik Termasuk"],
+    "pemilik": "Bapak Taufik Hidayat (0857-1234-5678)",
+    "alamat": "Jl. Dr. Cipto Mangunkusumo No. 32, Kaligangsa, Kota Tegal",
+    "deskripsi": "Kos ekonomis dekat jalur Pantura Tegal, cocok untuk mahasiswa maupun pekerja.",
+    "gambar": "./assets/foto-kos-26.avif"
+  },
+  {
+    "id": 27,
+    "nama": "Kos Putri Srikandi Panggung",
+    "tipe": "Putri",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 20,
+    "harga": {
+      "jam": null,
+      "bulan": 790000,
+      "tahun": 8600000
+    },
+    "sisaKamar": 3,
+    "rating": 4.8,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Dapur Bersama"],
+    "pemilik": "Ibu Hartati (0823-4567-8901)",
+    "alamat": "Jl. Perintis Kemerdekaan No. 44, Panggung, Kota Tegal",
+    "deskripsi": "Dekat kampus Universitas Harkat Negeri dan Pantai Alam Indah (PAI), lingkungan bersih.",
+    "gambar": "./assets/foto-kos-27.avif"
+  },
+  {
+    "id": 28,
+    "nama": "Kos Campur Stasiun Tegal",
+    "tipe": "Campur",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 35,
+    "harga": {
+      "jam": 40000,
+      "bulan": 1280000,
+      "tahun": 13800000
+    },
+    "sisaKamar": 4,
+    "rating": 4.9,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "Smart TV", "WiFi", "Parkiran Luas"],
+    "pemilik": "Bapak Gunawan (0811-7766-5544)",
+    "alamat": "Jl. Pancasila No. 18, Panggung, Kota Tegal",
+    "deskripsi": "Hanya 300 meter dari Stasiun Kereta Api Tegal dan Alun-Alun Kota Tegal.",
+    "gambar": "./assets/foto-kos-28.avif"
+  },
+  {
+    "id": 29,
+    "nama": "Kos Putra Sudibyo Tegal",
+    "tipe": "Putra",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 25000,
+      "bulan": 710000,
+      "tahun": 7800000
+    },
+    "sisaKamar": 3,
+    "rating": 4.7,
+    "fasilitas": ["WiFi", "Kasur & Lemari", "Parkir Motor", "Ruang Santai"],
+    "pemilik": "Bapak Wahyu Nugroho (0852-9988-1122)",
+    "alamat": "Jl. Kapten Sudibyo No. 67, Randugunting, Kota Tegal",
+    "deskripsi": "Dekat pusat kuliner Kapten Sudibyo dan Pacific Mall Tegal.",
+    "gambar": "./assets/foto-kos-29.avif"
+  },
+  {
+    "id": 30,
+    "nama": "Kos Putri Kartini Tegal",
+    "tipe": "Putri",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 15,
+    "harga": {
+      "jam": null,
+      "bulan": 940000,
+      "tahun": 10200000
+    },
+    "sisaKamar": 2,
+    "rating": 4.9,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "CCTV 24 Jam"],
+    "pemilik": "Ibu Melani Putri (0877-5544-3322)",
+    "alamat": "Jl. RA Kartini No. 29, Mangkukusuman, Kota Tegal",
+    "deskripsi": "Bangunan modern di pusat Kota Tegal, dekat rumah sakit dan minimarket.",
+    "gambar": "./assets/foto-kos-30.avif"
+  },
+  {
+    "id": 31,
+    "nama": "Kos Campur Mejasem Indah",
+    "tipe": "Campur",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 30000,
+      "bulan": 860000,
+      "tahun": 9400000
+    },
+    "sisaKamar": 5,
+    "rating": 4.8,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Parkiran Luas", "Dapur Bersama"],
+    "pemilik": "Bapak Surya Pranata (0813-6677-8899)",
+    "alamat": "Jl. Pala Raya No. 20, Mejasem Timur, Tegal",
+    "deskripsi": "Lingkungan perumahan yang tenang, aman, dan bebas banjir.",
+    "gambar": "./assets/foto-kos-31.avif"
+  },
+  {
+    "id": 32,
+    "nama": "Kos Putra Panggung Asri",
+    "tipe": "Putra",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 10,
+    "harga": {
+      "jam": null,
+      "bulan": 670000,
+      "tahun": 7400000
+    },
+    "sisaKamar": 4,
+    "rating": 4.6,
+    "fasilitas": ["WiFi", "Kasur & Lemari", "Parkir Motor", "Kulkas Bersama"],
+    "pemilik": "Bapak Ridwan Setiawan (0856-2211-3344)",
+    "alamat": "Jl. Timor Timur No. 11, Panggung, Kota Tegal",
+    "deskripsi": "Jarak tempuh 3 menit naik motor ke kampus Universitas Harkat Negeri.",
+    "gambar": "./assets/foto-kos-32.avif"
+  },
+  {
+    "id": 33,
+    "nama": "Kos Putri Permata Kejambon",
+    "tipe": "Putri",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 25,
+    "harga": {
+      "jam": null,
+      "bulan": 1020000,
+      "tahun": 11200000
+    },
+    "sisaKamar": 3,
+    "rating": 4.9,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "WiFi", "Kasur Springbed", "Mesin Cuci", "CCTV 24 Jam"],
+    "pemilik": "Ibu Anita Kusuma (0812-3434-5656)",
+    "alamat": "Jl. Sultan Agung No. 38, Kejambon, Kota Tegal",
+    "deskripsi": "Kamar luas dilengkapi kasur springbed, lemari 2 pintu, dan meja belajar.",
+    "gambar": "./assets/foto-kos-33.avif"
+  },
+  {
+    "id": 34,
+    "nama": "Kejambon Residence Tegal",
+    "tipe": "Campur",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": 35000,
+      "bulan": 910000,
+      "tahun": 9900000
+    },
+    "sisaKamar": 2,
+    "rating": 4.7,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "WiFi", "Parkir Motor"],
+    "pemilik": "Mas Fajar Sidik (0878-4321-8765)",
+    "alamat": "Jl. Werkudoro No. 14, Kejambon, Kota Tegal",
+    "deskripsi": "Akses strategis di tengah kota, dekat perkantoran dan pusat kuliner.",
+    "gambar": "./assets/foto-kos-34.avif"
+  },
+  {
+    "id": 35,
+    "nama": "Kos Putra Debong Tengah",
+    "tipe": "Putra",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 20,
+    "harga": {
+      "jam": 20000,
+      "bulan": 610000,
+      "tahun": 6700000
+    },
+    "sisaKamar": 6,
+    "rating": 4.6,
+    "fasilitas": ["WiFi", "Kasur & Lemari", "Parkir Motor", "Dapur Bersama"],
+    "pemilik": "Bapak Zaenal Abidin (0852-6789-1234)",
+    "alamat": "Jl. Teuku Umar No. 27, Debong Tengah, Kota Tegal",
+    "deskripsi": "Kos hemat biaya dekat perempatan Maya dan akses cepat menuju Slawi.",
+    "gambar": "./assets/foto-kos-35.avif"
+  },
+  {
+    "id": 36,
+    "nama": "Kos Putri Dahlia Pesurungan",
+    "tipe": "Putri",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 0,
+    "harga": {
+      "jam": null,
+      "bulan": 880000,
+      "tahun": 9600000
+    },
+    "sisaKamar": 2,
+    "rating": 4.8,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "CCTV 24 Jam"],
+    "pemilik": "Ibu Sulastri (0819-7654-3210)",
+    "alamat": "Jl. Sumodirdjo No. 9, Pesurungan Kidul, Kota Tegal",
+    "deskripsi": "Dekat RSUI Harapan Anda Tegal dan kampus Universitas Harkat Negeri.",
+    "gambar": "./assets/foto-kos-36.avif"
+  },
+  {
+    "id": 37,
+    "nama": "Grand Tegal Executive Kost",
+    "tipe": "Campur",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 40,
+    "harga": {
+      "jam": 55000,
+      "bulan": 1650000,
+      "tahun": 18000000
+    },
+    "sisaKamar": 6,
+    "rating": 5.0,
+    "fasilitas": ["AC", "Smart TV", "Water Heater", "Kamar Mandi Dalam", "WiFi 100 Mbps", "Parkiran Luas", "CCTV 24 Jam"],
+    "pemilik": "Bapak Hartono (0811-9988-7766)",
+    "alamat": "Jl. Mayjen Sutoyo No. 12, Pekauman, Kota Tegal",
+    "deskripsi": "Promo Grand Opening! Kos mewah full furnished di jantung Kota Tegal.",
+    "gambar": "./assets/foto-kos-37.avif"
+  },
+  {
+    "id": 38,
+    "nama": "Kos Putra Samudra PAI",
+    "tipe": "Putra",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 15,
+    "harga": {
+      "jam": 25000,
+      "bulan": 690000,
+      "tahun": 7500000
+    },
+    "sisaKamar": 4,
+    "rating": 4.7,
+    "fasilitas": ["WiFi", "Kasur & Lemari", "Parkir Motor", "Ruang Santai"],
+    "pemilik": "Bapak Munir (0857-3344-5566)",
+    "alamat": "Jl. Yos Sudarso No. 33, Mintaragen, Kota Tegal",
+    "deskripsi": "Udara segar dekat Pantai Alam Indah dan kampus Universitas Harkat Negeri.",
+    "gambar": "./assets/foto-kos-38.avif"
+  },
+  {
+    "id": 39,
+    "nama": "Kos Putri Arjuna Slerok",
+    "tipe": "Putri",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 10,
+    "harga": {
+      "jam": null,
+      "bulan": 920000,
+      "tahun": 10000000
+    },
+    "sisaKamar": 3,
+    "rating": 4.8,
+    "fasilitas": ["AC", "Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Dapur Bersama"],
+    "pemilik": "Ibu Lilis Suryani (0821-8899-0011)",
+    "alamat": "Jl. Arjuna No. 16, Slerok, Kota Tegal",
+    "deskripsi": "Lingkungan perumahan yang nyaman dan aman dengan penjaga kos 24 jam.",
+    "gambar": "./assets/foto-kos-39.avif"
+  },
+  {
+    "id": 40,
+    "nama": "Kos Campur Kalinyamat Tegal",
+    "tipe": "Campur",
+    "kota": "Tegal",
+    "kampus": "Universitas Harkat Negeri",
+    "diskonPersen": 20,
+    "harga": {
+      "jam": 30000,
+      "bulan": 830000,
+      "tahun": 9000000
+    },
+    "sisaKamar": 5,
+    "rating": 4.8,
+    "fasilitas": ["Kamar Mandi Dalam", "WiFi", "Kasur & Lemari", "Parkir Motor", "CCTV 24 Jam"],
+    "pemilik": "Bapak Kurniawan (0813-5566-7788)",
+    "alamat": "Jl. Raya Kalinyamat No. 41, Kalinyamat Wetan, Kota Tegal",
+    "deskripsi": "Lokasi strategis penghubung Tegal-Slawi, dekat pusat belanja dan kuliner.",
+    "gambar": "./assets/foto-kos-40.avif"
+  }
+]
