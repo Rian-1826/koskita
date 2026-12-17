@@ -31,27 +31,34 @@
                     </div>
                 </a>
 
-                <!-- Kelompok Menu Kanan: Link Desktop + Ikon Hati + Hamburger HP/Tablet -->
+                <!-- Kelompok Menu Kanan: Link Desktop + Tombol Daftar Kos + Ikon Hati + Hamburger HP/Tablet -->
                 <div class="flex items-center gap-2 sm:gap-3 lg:gap-6">
                     <!-- link menu khusus desktop (lg ke atas) -->
                     <div class="hidden lg:block">
-                        <ul class="flex items-center gap-6 lg:gap-8">
+                        <ul class="flex items-center gap-6">
                             <li>
-                                <a href="#beranda" class="text-base font-medium text-gray-600 hover:text-emerald-600 transition-colors duration-300">Beranda</a>
+                                <a href="#beranda" class="text-base font-medium text-gray-600 hover:text-emerald-600 transition-colors duration-300 whitespace-nowrap">Beranda</a>
                             </li>
                             <li>
-                                <a href="#katalog-kos" class="text-base font-medium text-gray-600 hover:text-emerald-600 transition-colors duration-300">Cari Kos</a>
+                                <a href="#katalog-kos" class="text-base font-medium text-gray-600 hover:text-emerald-600 transition-colors duration-300 whitespace-nowrap">Cari Kos</a>
                             </li>
                             <li>
-                                <a href="#promo" class="group text-emerald-600 font-semibold hover:text-red-600 transition-colors duration-300">Promo Kos <span class="inline-flex items-center ml-1.5 px-2 py-0.5 text-[11px] font-semibold bg-emerald-600 text-white rounded-full group-hover:bg-red-600 transition-colors duration-300">Diskon</span></a>
+                                <a href="#promo" class="group text-emerald-600 font-semibold hover:text-red-600 transition-colors duration-300 whitespace-nowrap">Promo Kos <span class="inline-flex items-center ml-1.5 px-2 py-0.5 text-[11px] font-semibold bg-emerald-600 text-white rounded-full group-hover:bg-red-600 transition-colors duration-300">Diskon</span></a>
                             </li>
                             <li>
-                                <a href="#keunggulan" class="text-base font-medium text-gray-600 hover:text-emerald-600 transition-colors duration-300">Tentang &amp; Info</a>
+                                <a href="#keunggulan" class="text-base font-medium text-gray-600 hover:text-emerald-600 transition-colors duration-300 whitespace-nowrap">Tentang &amp; Info</a>
                             </li>
                             <li>
-                                <a href="#kontak" class="text-base font-medium text-gray-600 hover:text-emerald-600 transition-colors duration-300">Bantuan</a>
+                                <a href="#kontak" class="text-base font-medium text-gray-600 hover:text-emerald-600 transition-colors duration-300 whitespace-nowrap">Bantuan</a>
                             </li>
                         </ul>
+                    </div>
+
+                    <!-- Tombol Daftarkan Kos (khusus desktop) -->
+                    <div class="hidden lg:block">
+                        <button type="button" class="open-daftar-kos-btn inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm whitespace-nowrap transition-colors cursor-pointer">
+                            + Daftarkan Kos
+                        </button>
                     </div>
 
                     <!-- Tombol Ikon Hati (Keranjang Favorit) -->
@@ -102,6 +109,11 @@
                         <a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-700">Bantuan</a>
                     </li>
                 </ul>
+                <div class="p-3 pt-4 border-t border-gray-200">
+                    <button type="button" class="open-daftar-kos-btn w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors cursor-pointer">
+                        + Daftarkan Kos
+                    </button>
+                </div>
             </div>
         </nav>
     </header>
@@ -117,7 +129,7 @@
                         <small class="block w-fit mx-auto lg:mx-0 bg-white rounded-full px-3 py-1 text-xs text-emerald-900 font-semibold mb-4">Area Slawi &amp; Tegal</small>
                         <h1 class="font-sans text-gray-900 font-bold text-4xl lg:text-5xl tracking-tight leading-tight">Temukan Kos Nyaman <span class="text-emerald-600">Dekat Kampus</span></h1>
                         <p class="font-lora mt-4 text-sm sm:text-base text-gray-600">Pilihan Kos dekat Universitas Bhamada Slawi dan Universitas Harkat Negeri, bebas pilih durasi sewa.</p>
-                        
+
                         <!-- tombol cta -->
                         <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                             <a href="#katalog-kos" class="px-5 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl shadow-sm hover:bg-emerald-700 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
@@ -139,7 +151,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="relative">
+                    <div class="relative min-w-0">
                         <!-- bingkai foto -->
                         <div class="relative overflow-hidden rounded-2xl shadow-lg">
                             <!-- disini ada 3 foto -->
@@ -531,73 +543,92 @@
                 </div>
                 <!-- col 1 untuk hp col 2 untuk lg -->
                 <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-                    <!-- untuk faq -->
-                    <div>
-                        <h3 class="font-outfit font-bold text-lg sm:text-xl text-gray-900 mb-4">Pertanyaan yang Sering Diajukan</h3>
-                        <div class="space-y-3" id="faq-list">
-                            <!-- FAQ 1 (Terbuka default) -->
-                            <div class="faq-item rounded-xl border border-emerald-500 bg-emerald-50/40 transition-colors duration-200">
-                                <button type="button" aria-expanded="true" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer">
-                                    <span class="font-outfit font-bold text-sm sm:text-base text-gray-900">
-                                        Bagaimana cara memesan kos di KosKita?
-                                    </span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon size-5 text-emerald-600 shrink-0 rotate-180 transition-transform duration-300">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                                    </svg>
-                                </button>
-                                <div class="faq-content px-5 pb-4">
-                                    <p class="font-figtree text-xs sm:text-sm text-gray-600 leading-relaxed">
-                                        Pilih kamar kos yang sesuai, klik Pesan Kos, tentukan durasi sewa, lalu konfirmasi langsung ke pemilik via WhatsApp.
-                                    </p>
+                    <!-- Kolom Kiri: FAQ + Kartu Ajakan Daftarkan Kos -->
+                    <div class="space-y-5">
+                        <div>
+                            <h3 class="font-outfit font-bold text-lg sm:text-xl text-gray-900 mb-4">Pertanyaan yang Sering Diajukan</h3>
+                            <div class="space-y-3" id="faq-list">
+                                <!-- FAQ 1 (Terbuka default) -->
+                                <div class="faq-item rounded-xl border border-emerald-500 bg-emerald-50/40 transition-colors duration-200">
+                                    <button type="button" aria-expanded="true" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer">
+                                        <span class="font-outfit font-bold text-sm sm:text-base text-gray-900">
+                                            Bagaimana cara memesan kos di KosKita?
+                                        </span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon size-5 text-emerald-600 shrink-0 rotate-180 transition-transform duration-300">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                    </button>
+                                    <div class="faq-content px-5 pb-4">
+                                        <p class="font-figtree text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                            Pilih kamar kos yang sesuai, klik Pesan Kos, tentukan durasi sewa, lalu konfirmasi langsung ke pemilik via WhatsApp.
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- FAQ 2 -->
+                                <div class="faq-item rounded-xl border border-gray-200 bg-white transition-colors duration-200">
+                                    <button type="button" aria-expanded="false" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer">
+                                        <span class="font-outfit font-bold text-sm sm:text-base text-gray-900">
+                                            Apakah kode promo bisa digunakan untuk semua kos?
+                                        </span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon size-5 text-gray-500 shrink-0 transition-transform duration-300">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                    </button>
+                                    <div class="faq-content hidden px-5 pb-4">
+                                        <p class="font-figtree text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                            Setiap kode voucher memiliki syarat durasi sewa masing-masing (bulanan, tahunan, atau semua durasi) yang tertera pada kartu promo.
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- FAQ 3 -->
+                                <div class="faq-item rounded-xl border border-gray-200 bg-white transition-colors duration-200">
+                                    <button type="button" aria-expanded="false" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer">
+                                        <span class="font-outfit font-bold text-sm sm:text-base text-gray-900">
+                                            Apakah harga sewa sudah termasuk listrik &amp; Wi-Fi?
+                                        </span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon size-5 text-gray-500 shrink-0 transition-transform duration-300">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                    </button>
+                                    <div class="faq-content hidden px-5 pb-4">
+                                        <p class="font-figtree text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                            Sebagian besar kos sudah menyertakan Wi-Fi gratis, sedangkan kebijakan listrik (token atau termasuk sewa) tercantum pada rincian fasilitas tiap kos.
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- FAQ 4 -->
+                                <div class="faq-item rounded-xl border border-gray-200 bg-white transition-colors duration-200">
+                                    <button type="button" aria-expanded="false" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer">
+                                        <span class="font-outfit font-bold text-sm sm:text-base text-gray-900">
+                                            Bagaimana cara mendaftarkan kos saya di KosKita?
+                                        </span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon size-5 text-gray-500 shrink-0 transition-transform duration-300">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                    </button>
+                                    <div class="faq-content hidden px-5 pb-4">
+                                        <p class="font-figtree text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                            Klik tombol Daftarkan Kos di bawah ini lalu isi detail kamar dan harga. Setelah dikirim, tim KosKita akan meninjau pengajuanmu terlebih dahulu sebelum ditampilkan di katalog.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                            <!-- FAQ 2 -->
-                            <div class="faq-item rounded-xl border border-gray-200 bg-white transition-colors duration-200">
-                                <button type="button" aria-expanded="false" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer">
-                                    <span class="font-outfit font-bold text-sm sm:text-base text-gray-900">
-                                        Apakah kode promo bisa digunakan untuk semua kos?
-                                    </span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon size-5 text-gray-500 shrink-0 transition-transform duration-300">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                                    </svg>
+                        </div>
+
+                        <!-- Kartu Ajakan Daftarkan Kos untuk Pemilik -->
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 shadow-2xs">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-xs font-semibold text-emerald-700 mb-3">
+                                Khusus Pemilik Kos
+                            </span>
+                            <h3 class="font-outfit font-bold text-lg text-gray-900">Punya Kos di Slawi atau Tegal?</h3>
+                            <p class="font-poppins mt-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                Daftarkan informasi kosmu melalui formulir pengajuan. Tim KosKita akan meninjau dan memverifikasi datamu sebelum ditampilkan ke katalog.
+                            </p>
+                            <div class="mt-4 flex flex-wrap items-center gap-3">
+                                <button type="button" class="open-daftar-kos-btn px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-colors cursor-pointer">
+                                    + Daftarkan Kos Sekarang
                                 </button>
-                                <div class="faq-content hidden px-5 pb-4">
-                                    <p class="font-figtree text-xs sm:text-sm text-gray-600 leading-relaxed">
-                                        Setiap kode voucher memiliki syarat durasi sewa masing-masing (bulanan, tahunan, atau semua durasi) yang tertera pada kartu promo.
-                                    </p>
-                                </div>
-                            </div>
-                            <!-- FAQ 3 -->
-                            <div class="faq-item rounded-xl border border-gray-200 bg-white transition-colors duration-200">
-                                <button type="button" aria-expanded="false" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer">
-                                    <span class="font-outfit font-bold text-sm sm:text-base text-gray-900">
-                                        Apakah harga sewa sudah termasuk listrik &amp; Wi-Fi?
-                                    </span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon size-5 text-gray-500 shrink-0 transition-transform duration-300">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                                    </svg>
-                                </button>
-                                <div class="faq-content hidden px-5 pb-4">
-                                    <p class="font-figtree text-xs sm:text-sm text-gray-600 leading-relaxed">
-                                        Sebagian besar kos sudah menyertakan Wi-Fi gratis, sedangkan kebijakan listrik (token atau termasuk sewa) tercantum pada rincian fasilitas tiap kos.
-                                    </p>
-                                </div>
-                            </div>
-                            <!-- FAQ 4 -->
-                            <div class="faq-item rounded-xl border border-gray-200 bg-white transition-colors duration-200">
-                                <button type="button" aria-expanded="false" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer">
-                                    <span class="font-outfit font-bold text-sm sm:text-base text-gray-900">
-                                        Bagaimana cara mendaftarkan kos saya di KosKita?
-                                    </span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon size-5 text-gray-500 shrink-0 transition-transform duration-300">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                                    </svg>
-                                </button>
-                                <div class="faq-content hidden px-5 pb-4">
-                                    <p class="font-figtree text-xs sm:text-sm text-gray-600 leading-relaxed">
-                                        Pemilik kos dapat mengisi form di samping atau menghubungi Admin KosKita melalui tombol WhatsApp untuk proses verifikasi foto dan data kamar.
-                                    </p>
-                                </div>
+                                <span class="text-xs font-medium text-emerald-800">Ditinjau maks. 1&times;24 jam</span>
                             </div>
                         </div>
                     </div>
@@ -673,7 +704,7 @@
                             </div>
                             <div>
                                 <label for="contact-message" class="block text-xs font-semibold text-gray-700 mb-1">Pesan</label>
-                                <textarea id="contact-message" rows="3" required placeholder="Tulis pertanyaan atau pengajuan pendaftaran kos..." class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500"></textarea>
+                                <textarea id="contact-message" rows="3" required placeholder="Tulis pertanyaan atau saran..." class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500"></textarea>
                             </div>
                             <button type="submit" class="w-full py-2.5 px-4 bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer">
                                 Kirim Pesan
@@ -717,6 +748,7 @@
                         <li><a href="#promo" class="text-gray-400 hover:text-emerald-400 transition-colors">Promo Kos</a></li>
                         <li><a href="#keunggulan" class="text-gray-400 hover:text-emerald-400 transition-colors">Tentang &amp; Info</a></li>
                         <li><a href="#kontak" class="text-gray-400 hover:text-emerald-400 transition-colors">Bantuan</a></li>
+                        <li><button type="button" class="open-daftar-kos-btn text-gray-400 hover:text-emerald-400 transition-colors cursor-pointer">Daftarkan Kos</button></li>
                     </ul>
                 </div>
 
@@ -735,12 +767,15 @@
             <!-- Baris Bawah: Copyright -->
             <div class="mt-10 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
                 <p class="font-poppins">&copy; 2026 KosKita Slawi &amp; Tegal. Seluruh hak cipta dilindungi.</p>
-                <a href="#beranda" class="inline-flex items-center gap-1.5 text-gray-400 hover:text-emerald-400 font-medium transition-colors">
-                    <span>Kembali ke atas</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-                    </svg>
-                </a>
+                <div class="flex items-center gap-4">
+                    <a href="./admin.html" class="text-gray-400 hover:text-emerald-400 font-medium transition-colors">Admin</a>
+                    <a href="#beranda" class="inline-flex items-center gap-1.5 text-gray-400 hover:text-emerald-400 font-medium transition-colors">
+                        <span>Kembali ke atas</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                        </svg>
+                    </a>
+                </div>
             </div>
         </div>
     </footer>
@@ -770,7 +805,15 @@
                         <span id="modal-rating" class="text-xs font-semibold text-amber-600">-</span>
                     </div>
                     <h3 id="modal-title" class="mt-1 font-outfit font-bold text-xl text-gray-900">-</h3>
-                    <p id="modal-alamat" class="mt-1 text-xs text-gray-500">-</p>
+                    <div class="mt-1 flex flex-wrap items-center justify-between gap-2">
+                        <p id="modal-alamat" class="text-xs text-gray-500">-</p>
+                        <a id="modal-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline shrink-0">
+                            Lihat di Google Maps &rarr;
+                        </a>
+                    </div>
+                    <div id="modal-map-wrap" class="hidden mt-3 h-48 w-full rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+                        <iframe id="modal-map-frame" title="Lokasi Kos di Google Maps" class="w-full h-full" style="border: 0;" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
                     <p id="modal-deskripsi" class="mt-3 text-sm text-gray-600 leading-relaxed">-</p>
                 </div>
 
@@ -858,6 +901,237 @@
                         Pesan Sekarang via WhatsApp
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PENDAFTARAN KOS (TINJAUAN TIM) ==================== -->
+    <div id="daftar-kos-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl border border-gray-200">
+            <!-- Header Modal -->
+            <div class="flex items-start justify-between gap-3 px-6 py-4 border-b border-gray-200">
+                <div>
+                    <h3 class="font-outfit font-bold text-lg sm:text-xl text-gray-900">Daftarkan Kos Anda</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Data pengajuan akan ditinjau oleh tim KosKita sebelum tayang di katalog.</p>
+                </div>
+                <button type="button" id="close-daftar-kos-btn" aria-label="Tutup Form Pendaftaran" class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 cursor-pointer shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Switch Tab: Form vs Status Pengajuan -->
+            <div class="px-6 pt-4">
+                <div class="flex items-center gap-1.5 bg-gray-50 p-1 rounded-xl border border-gray-200">
+                    <button type="button" id="tab-daftar-form" class="flex-1 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 text-white shadow-sm transition-colors cursor-pointer">
+                        Form Pendaftaran
+                    </button>
+                    <button type="button" id="tab-daftar-riwayat" class="flex-1 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
+                        <span>Status Pengajuan</span>
+                        <span id="daftar-riwayat-count" class="px-2 py-0.5 bg-amber-50/50 border border-amber-200 text-amber-700 text-[11px] font-bold rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL 1: FORM PENDAFTARAN -->
+            <div id="daftar-panel-form" class="p-6">
+                <form id="daftar-kos-form" class="space-y-4">
+                    <!-- Nama Kos -->
+                    <div>
+                        <label for="daftar-nama" class="block text-xs font-semibold text-gray-700 mb-1">Nama Kos</label>
+                        <input type="text" id="daftar-nama" required placeholder="Contoh: Kos Putri Melati Indah" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <!-- Tipe & Kampus -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="daftar-tipe" class="block text-xs font-semibold text-gray-700 mb-1">Tipe Kos</label>
+                            <select id="daftar-tipe" required class="w-full px-3.5 py-2 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer">
+                                <option value="Putra">Putra</option>
+                                <option value="Putri">Putri</option>
+                                <option value="Campur">Campur</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="daftar-kampus" class="block text-xs font-semibold text-gray-700 mb-1">Kampus Terdekat</label>
+                            <select id="daftar-kampus" required class="w-full px-3.5 py-2 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer">
+                                <option value="Universitas Bhamada Slawi">Universitas Bhamada Slawi</option>
+                                <option value="Universitas Harkat Negeri">Universitas Harkat Negeri</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Kota & Sisa Kamar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="daftar-kota" class="block text-xs font-semibold text-gray-700 mb-1">Area / Kota</label>
+                            <select id="daftar-kota" required class="w-full px-3.5 py-2 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer">
+                                <option value="Slawi">Slawi</option>
+                                <option value="Tegal">Tegal</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="daftar-sisa" class="block text-xs font-semibold text-gray-700 mb-1">Jumlah Kamar Tersedia</label>
+                            <input type="number" id="daftar-sisa" min="1" required placeholder="Contoh: 4" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <!-- Alamat Lengkap -->
+                    <div>
+                        <label for="daftar-alamat" class="block text-xs font-semibold text-gray-700 mb-1">Alamat Lengkap Kos</label>
+                        <input type="text" id="daftar-alamat" required placeholder="Contoh: Jl. Cut Nyak Dien No. 12, Kalisapu, Slawi" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <!-- Nama Pemilik & WhatsApp -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="daftar-pemilik-nama" class="block text-xs font-semibold text-gray-700 mb-1">Nama Pemilik / Pengelola</label>
+                            <input type="text" id="daftar-pemilik-nama" required placeholder="Contoh: Ibu Siti" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="daftar-pemilik-wa" class="block text-xs font-semibold text-gray-700 mb-1">Nomor WhatsApp Pemilik</label>
+                            <input type="tel" id="daftar-pemilik-wa" required placeholder="Contoh: 0812-3456-7890" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <!-- Tarif Sewa (minimal 1 durasi) -->
+                    <div class="pt-4 border-t border-gray-200">
+                        <p class="text-xs font-semibold text-gray-700 mb-1">Harga Sewa (isi minimal 1 durasi)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                            <div>
+                                <label for="daftar-harga-jam" class="block text-xs text-gray-500 mb-1">Per Jam (Rp, opsional)</label>
+                                <input type="number" id="daftar-harga-jam" min="0" placeholder="Contoh: 25000" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label for="daftar-harga-bulan" class="block text-xs text-gray-500 mb-1">Per Bulan (Rp, disarankan)</label>
+                                <input type="number" id="daftar-harga-bulan" min="0" placeholder="Contoh: 750000" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label for="daftar-harga-tahun" class="block text-xs text-gray-500 mb-1">Per Tahun (Rp, opsional)</label>
+                                <input type="number" id="daftar-harga-tahun" min="0" placeholder="Contoh: 8500000" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label for="daftar-diskon" class="block text-xs text-gray-500 mb-1">Promo Diskon % (opsional)</label>
+                                <input type="number" id="daftar-diskon" min="0" max="100" placeholder="0" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fasilitas -->
+                    <div>
+                        <p class="text-xs font-semibold text-gray-700 mb-2">Fasilitas Kamar &amp; Umum</p>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700 cursor-pointer hover:border-emerald-200">
+                                <input type="checkbox" value="Wi-Fi" class="daftar-fasilitas-cb cursor-pointer">
+                                <span>Wi-Fi</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700 cursor-pointer hover:border-emerald-200">
+                                <input type="checkbox" value="AC" class="daftar-fasilitas-cb cursor-pointer">
+                                <span>AC</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700 cursor-pointer hover:border-emerald-200">
+                                <input type="checkbox" value="Kamar Mandi Dalam" class="daftar-fasilitas-cb cursor-pointer">
+                                <span>Kamar Mandi Dalam</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700 cursor-pointer hover:border-emerald-200">
+                                <input type="checkbox" value="Kasur &amp; Lemari" class="daftar-fasilitas-cb cursor-pointer">
+                                <span>Kasur &amp; Lemari</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700 cursor-pointer hover:border-emerald-200">
+                                <input type="checkbox" value="Meja Belajar" class="daftar-fasilitas-cb cursor-pointer">
+                                <span>Meja Belajar</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700 cursor-pointer hover:border-emerald-200">
+                                <input type="checkbox" value="Parkir Motor" class="daftar-fasilitas-cb cursor-pointer">
+                                <span>Parkir Motor</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700 cursor-pointer hover:border-emerald-200">
+                                <input type="checkbox" value="Dapur Bersama" class="daftar-fasilitas-cb cursor-pointer">
+                                <span>Dapur Bersama</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-medium text-gray-700 cursor-pointer hover:border-emerald-200">
+                                <input type="checkbox" value="Listrik Termasuk" class="daftar-fasilitas-cb cursor-pointer">
+                                <span>Listrik Termasuk</span>
+                            </label>
+                        </div>
+                        <input type="text" id="daftar-fasilitas-lain" placeholder="Fasilitas lainnya, pisahkan dengan koma (opsional)" class="mt-2 w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <!-- Link Maps & Link Foto (Opsional) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="daftar-maps" class="block text-xs font-semibold text-gray-700 mb-1">Koordinat / Link Maps (Opsional)</label>
+                            <input type="text" id="daftar-maps" placeholder="-6.9932, 109.1376 atau link" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="daftar-gambar" class="block text-xs font-semibold text-gray-700 mb-1">Link Foto Kos (Opsional)</label>
+                            <input type="url" id="daftar-gambar" placeholder="https://... (bisa menyusul)" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <!-- Deskripsi -->
+                    <div>
+                        <label for="daftar-deskripsi" class="block text-xs font-semibold text-gray-700 mb-1">Deskripsi &amp; Peraturan Singkat</label>
+                        <textarea id="daftar-deskripsi" rows="3" required placeholder="Ceritakan suasana kos, jarak ke kampus, jam malam, dll..." class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500"></textarea>
+                    </div>
+
+                    <p id="daftar-form-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+                    <button type="submit" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors cursor-pointer">
+                        Kirim Pengajuan Kos
+                    </button>
+                </form>
+            </div>
+
+            <!-- PANEL 2: KONFIRMASI BERHASIL (MENUNGGU TINJAUAN) -->
+            <div id="daftar-panel-success" class="hidden p-6 text-center space-y-4">
+                <div class="size-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50/50 border border-amber-200 text-xs font-semibold text-amber-700">
+                        Status: Menunggu Tinjauan Tim
+                    </span>
+                    <h4 class="mt-3 font-outfit font-bold text-xl text-gray-900">Pengajuan Berhasil Dikirim!</h4>
+                    <p class="mt-1.5 text-sm text-gray-600 leading-relaxed max-w-md mx-auto">
+                        Terima kasih telah mendaftarkan <span id="success-nama-kos" class="font-semibold text-gray-900">-</span>. Data akan ditinjau dan diverifikasi oleh tim KosKita (estimasi 1&times;24 jam) sebelum ditampilkan di katalog.
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 text-xs text-gray-600 max-w-md mx-auto space-y-1">
+                    <p>Nomor Pengajuan: <span id="success-kode-pengajuan" class="font-outfit font-bold text-gray-900">-</span></p>
+                    <p id="success-detail-kos">-</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+                    <a id="btn-kirim-wa-pengajuan" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-colors">
+                        Kirim Konfirmasi ke WA Admin
+                    </a>
+                    <button type="button" id="btn-lihat-riwayat" class="px-4 py-2.5 bg-white hover:bg-gray-100 text-gray-800 border border-gray-200 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer">
+                        Lihat Status Pengajuan
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+                    <button type="button" id="btn-daftar-lagi" class="font-semibold text-emerald-600 hover:text-emerald-700 hover:underline cursor-pointer">
+                        Ajukan Kos Lain
+                    </button>
+                    <button type="button" id="btn-selesai-daftar" class="font-medium text-gray-500 hover:underline cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL 3: RIWAYAT / STATUS PENGAJUAN DI PERANGKAT INI -->
+            <div id="daftar-panel-riwayat" class="hidden p-6">
+                <div id="riwayat-pengajuan-list" class="space-y-3">
+                    <!-- Diisi otomatis oleh JavaScript -->
+                </div>
+                <p class="mt-4 text-[11px] text-gray-400 text-center">
+                    Daftar pengajuan ini tersimpan di browser perangkat ini sambil menunggu proses verifikasi tim KosKita.
+                </p>
             </div>
         </div>
     </div>

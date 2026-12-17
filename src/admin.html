@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./output.css">
+    <title>Admin Panel - KosKita</title>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- ==================== VIEW 1: HALAMAN LOGIN ADMIN ==================== -->
+    <div id="login-view">
+        <div class="bg-emerald-50 flex items-center justify-center p-4" style="min-height: 100vh;">
+            <div class="w-full max-w-md bg-white border border-gray-200 rounded-2xl shadow-lg p-6 sm:p-8">
+                <!-- Brand Header -->
+                <div class="text-center">
+                    <div class="w-16 h-16 flex items-center justify-center bg-emerald-600 text-white rounded-2xl shadow-sm mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                        </svg>
+                    </div>
+                    <h1 class="mt-4 font-outfit font-bold text-2xl text-gray-900">Login Admin Kos<span class="text-emerald-600">Kita</span></h1>
+                    <p class="mt-1 text-xs sm:text-sm text-gray-500">Masuk untuk meninjau pengajuan, mengelola katalog, voucher, dan pesan.</p>
+                </div>
+
+                <!-- Form Login -->
+                <form id="login-form" class="mt-6 space-y-4">
+                    <div>
+                        <label for="login-username" class="block text-xs font-semibold text-gray-700 mb-1">Username</label>
+                        <input type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username" class="w-full px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:bg-white focus:border-emerald-500 transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="login-password" class="block text-xs font-semibold text-gray-700 mb-1">Password</label>
+                        <div class="relative">
+                            <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full pl-3.5 pr-10 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:bg-white focus:border-emerald-500 transition-colors">
+                            <button type="button" id="toggle-password-btn" aria-label="Tampilkan password" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-semibold cursor-pointer">
+                                Lihat
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+                    <button type="submit" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors cursor-pointer">
+                        Masuk ke Dashboard
+                    </button>
+                </form>
+
+                <!-- Catatan Akun Demo -->
+                <!-- <div class="mt-5 p-3.5 bg-gray-50 border border-gray-200 rounded-xl text-xs text-gray-600 space-y-1">
+                    <p class="font-semibold text-gray-800">Akun Demo (ubah di admin.js):</p>
+                    <p>Username: <code class="font-bold text-emerald-700">admin</code> &bull; Password: <code class="font-bold text-emerald-700">koskita2026</code></p>
+                </div> -->
+
+                <div class="mt-5 text-center">
+                    <a href="./index.html" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline">
+                        &larr; Kembali ke Halaman Utama
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 2: DASHBOARD ADMIN ==================== -->
+    <div id="dashboard-view" class="hidden" style="min-height: 100vh;">
+        <!-- Header Dashboard -->
+        <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 flex items-center justify-center bg-emerald-600 text-white rounded-lg shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                        </svg>
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-outfit text-lg font-bold tracking-tight leading-none text-gray-900">Kos<span class="text-emerald-600">Kita</span> <span class="inline-flex items-center ml-1.5 px-2 py-0.5 text-[11px] font-semibold bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full">Admin</span></span>
+                        <small class="text-xs text-gray-500 font-medium">Dashboard Pengelola Slawi &bull; Tegal</small>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a href="./index.html" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-gray-100 hover:bg-gray-100 text-gray-700 border border-gray-200 text-xs sm:text-sm font-semibold rounded-xl transition-colors whitespace-nowrap">
+                        Lihat Web
+                    </a>
+                    <button type="button" id="logout-btn" class="px-3.5 py-2 bg-red-50 hover:bg-red-700 hover:text-white text-red-600 border border-red-200 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer whitespace-nowrap">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-5">
+            <!-- Kartu Ringkasan Statistik -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs">
+                    <p class="text-xs font-semibold text-gray-500">Total Kos Aktif</p>
+                    <p id="stat-kos-aktif" class="mt-2 font-outfit text-3xl font-extrabold text-gray-900">0</p>
+                    <p id="stat-kos-sub" class="mt-1 text-xs text-gray-500">Tayang di katalog publik</p>
+                </div>
+
+                <div id="stat-pending-card" class="bg-white border border-amber-200 rounded-2xl p-5 shadow-2xs">
+                    <p class="text-xs font-semibold text-amber-700">Menunggu Tinjauan</p>
+                    <p id="stat-pending" class="mt-2 font-outfit text-3xl font-extrabold text-amber-600">0</p>
+                    <p class="mt-1 text-xs text-gray-500">Pengajuan dari pemilik kos</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs">
+                    <p class="text-xs font-semibold text-gray-500">Total Kamar Tersedia</p>
+                    <p id="stat-kamar" class="mt-2 font-outfit text-3xl font-extrabold text-emerald-600">0</p>
+                    <p class="mt-1 text-xs text-gray-500">Akumulasi sisa kamar aktif</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs">
+                    <p class="text-xs font-semibold text-gray-500">Kos Sedang Promo</p>
+                    <p id="stat-promo" class="mt-2 font-outfit text-3xl font-extrabold text-red-600">0</p>
+                    <p class="mt-1 text-xs text-gray-500">Memiliki diskon aktif &gt; 0%</p>
+                </div>
+            </section>
+
+            <!-- Ringkasan Sebaran Area -->
+            <section class="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div>
+                    <div class="flex items-center justify-between text-xs font-semibold text-gray-700 mb-2">
+                        <span>Area Slawi (Bhamada)</span>
+                        <span id="area-slawi-label">0 kos</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                        <div id="area-slawi-bar" class="h-2.5 bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between text-xs font-semibold text-gray-700 mb-2">
+                        <span>Area Tegal (Harkat Negeri)</span>
+                        <span id="area-tegal-label">0 kos</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                        <div id="area-tegal-bar" class="h-2.5 bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigasi Tab Utama -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-1.5 shadow-2xs flex flex-wrap items-center gap-1.5">
+                <button type="button" data-tab="pengajuan" class="admin-tab-btn flex-1 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 text-white shadow-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <span>Pengajuan</span>
+                    <span id="tab-badge-pengajuan" class="px-2 py-0.5 rounded-full bg-white text-amber-700 text-[11px] font-bold">0</span>
+                </button>
+                <button type="button" data-tab="katalog" class="admin-tab-btn flex-1 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <span>Katalog Kos</span>
+                    <span id="tab-badge-katalog" class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[11px] font-bold">0</span>
+                </button>
+                <button type="button" data-tab="voucher" class="admin-tab-btn flex-1 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <span>Voucher</span>
+                    <span id="tab-badge-voucher" class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[11px] font-bold">0</span>
+                </button>
+                <button type="button" data-tab="pesan" class="admin-tab-btn flex-1 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <span>Pesan &amp; Data</span>
+                    <span id="tab-badge-pesan" class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[11px] font-bold">0</span>
+                </button>
+            </div>
+
+            <!-- Banner Error Muat JSON (Jika dibuka via file://) -->
+            <div id="katalog-error-banner" class="hidden bg-red-50/60 border border-red-200 rounded-2xl p-4 text-xs sm:text-sm text-red-700">
+                Gagal memuat <strong>./data-kos.json</strong>. Buka halaman ini lewat server lokal (mis. Live Server di VS Code) agar katalog &amp; sinkronisasi <code>localStorage</code> dengan <code>index.html</code> berjalan normal.
+            </div>
+
+            <!-- ==================== PANEL 1: ANTREAN PENGAJUAN ==================== -->
+            <section id="panel-pengajuan" class="space-y-4">
+                <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-outfit font-bold text-lg text-gray-900">Antrean Pengajuan Kos</h2>
+                        <p class="text-xs text-gray-500">Tinjau data dari pemilik kos sebelum ditayangkan ke katalog publik.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 bg-gray-50 p-1 rounded-xl border border-gray-200">
+                        <button type="button" data-status="semua" class="pengajuan-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white cursor-pointer">Semua</button>
+                        <button type="button" data-status="Menunggu Tinjauan" class="pengajuan-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg text-gray-600 hover:bg-gray-100 cursor-pointer">Menunggu</button>
+                        <button type="button" data-status="Disetujui" class="pengajuan-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg text-gray-600 hover:bg-gray-100 cursor-pointer">Disetujui</button>
+                        <button type="button" data-status="Ditolak" class="pengajuan-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg text-gray-600 hover:bg-gray-100 cursor-pointer">Ditolak</button>
+                    </div>
+                </div>
+
+                <div id="pengajuan-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Dirender otomatis oleh admin.js -->
+                </div>
+            </section>
+
+            <!-- ==================== PANEL 2: KELOLA KATALOG KOS ==================== -->
+            <section id="panel-katalog" class="hidden space-y-4">
+                <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-outfit font-bold text-lg text-gray-900">Kelola Katalog Kos</h2>
+                            <p class="text-xs text-gray-500">Edit harga, sisa kamar, diskon promo, atau sembunyikan kos yang sedang penuh.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btn-export-json-top" class="px-3.5 py-2 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer">
+                                Export data-kos.json
+                            </button>
+                            <button type="button" id="btn-tambah-kos" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-colors cursor-pointer">
+                                + Tambah Kos
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-gray-100">
+                        <input type="text" id="katalog-search" placeholder="Cari nama kos / alamat / pemilik..." class="lg:col-span-2 w-full px-3.5 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:bg-white focus:border-emerald-500">
+                        <select id="katalog-kampus" class="w-full px-3.5 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:bg-white focus:border-emerald-500 cursor-pointer">
+                            <option value="all">Semua Kampus</option>
+                            <option value="bhamada">Bhamada Slawi</option>
+                            <option value="harkat">Harkat Negeri</option>
+                        </select>
+                        <select id="katalog-status" class="w-full px-3.5 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:bg-white focus:border-emerald-500 cursor-pointer">
+                            <option value="semua">Semua Status</option>
+                            <option value="aktif">Aktif (Tayang)</option>
+                            <option value="nonaktif">Disembunyikan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl shadow-2xs overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm" style="border-collapse: collapse; min-width: 820px;">
+                        <thead class="bg-gray-50 border-b border-gray-200 text-xs text-gray-500 uppercase tracking-wider">
+                            <tr>
+                                <th class="px-4 py-3 font-semibold">Nama Kos &amp; Area</th>
+                                <th class="px-4 py-3 font-semibold">Tipe</th>
+                                <th class="px-4 py-3 font-semibold">Kamar</th>
+                                <th class="px-4 py-3 font-semibold">Harga Utama</th>
+                                <th class="px-4 py-3 font-semibold">Diskon</th>
+                                <th class="px-4 py-3 font-semibold">Status</th>
+                                <th class="px-4 py-3 font-semibold">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="katalog-tbody" class="text-gray-700">
+                            <!-- Dirender otomatis oleh admin.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ==================== PANEL 3: KELOLA VOUCHER & PROMO ==================== -->
+            <section id="panel-voucher" class="hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                    <!-- Daftar Voucher -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-2xs">
+                            <h2 class="font-outfit font-bold text-lg text-gray-900">Daftar Kode Voucher</h2>
+                            <p class="text-xs text-gray-500">Perubahan aktif/nonaktif &amp; kode baru langsung terhubung ke validasi modal pemesanan di <code>index.html</code>.</p>
+                        </div>
+                        <div id="voucher-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Dirender otomatis oleh admin.js -->
+                        </div>
+                    </div>
+
+                    <!-- Form Tambah Voucher -->
+                    <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs">
+                        <h3 class="font-outfit font-bold text-base text-gray-900">Tambah Voucher Baru</h3>
+                        <form id="voucher-form" class="mt-4 space-y-3">
+                            <div>
+                                <label for="voucher-kode" class="block text-xs font-semibold text-gray-700 mb-1">Kode Voucher (tanpa spasi)</label>
+                                <input type="text" id="voucher-kode" required placeholder="Contoh: HEMAT20" class="w-full px-3.5 py-2 text-sm uppercase border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="voucher-tipe" class="block text-xs font-semibold text-gray-700 mb-1">Jenis Potongan</label>
+                                    <select id="voucher-tipe" class="w-full px-3.5 py-2 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer">
+                                        <option value="nominal">Nominal (Rp)</option>
+                                        <option value="persen">Persen (%)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="voucher-nilai" class="block text-xs font-semibold text-gray-700 mb-1">Nilai Potongan</label>
+                                    <input type="number" id="voucher-nilai" min="1" required placeholder="50000" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="voucher-durasi" class="block text-xs font-semibold text-gray-700 mb-1">Syarat Durasi Sewa</label>
+                                <select id="voucher-durasi" class="w-full px-3.5 py-2 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer">
+                                    <option value="semua">Semua Durasi</option>
+                                    <option value="jam">Khusus Per Jam</option>
+                                    <option value="bulan">Khusus Per Bulan</option>
+                                    <option value="tahun">Khusus Per Tahun</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="voucher-keterangan" class="block text-xs font-semibold text-gray-700 mb-1">Keterangan Singkat</label>
+                                <input type="text" id="voucher-keterangan" required placeholder="Contoh: Potongan Rp 50.000 khusus minggu ini" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <p id="voucher-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+                            <button type="submit" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors cursor-pointer">
+                                Simpan Voucher
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PANEL 4: PESAN MASUK & SINKRONISASI ==================== -->
+            <section id="panel-pesan" class="hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                    <!-- Kotak Masuk Form Kontak -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-2xs">
+                            <h2 class="font-outfit font-bold text-lg text-gray-900">Kotak Masuk Form Bantuan</h2>
+                            <p class="text-xs text-gray-500">Pesan yang dikirim pengunjung melalui form kontak di halaman utama.</p>
+                        </div>
+                        <div id="pesan-list" class="space-y-3">
+                            <!-- Dirender otomatis oleh admin.js -->
+                        </div>
+                    </div>
+
+                    <!-- Sinkronisasi & Backup JSON -->
+                    <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs space-y-4">
+                        <div>
+                            <h3 class="font-outfit font-bold text-base text-gray-900">Sinkronisasi Data JSON</h3>
+                            <p class="mt-1 text-xs text-gray-500 leading-relaxed">
+                                Setelah menyetujui kos baru atau mengedit harga, unduh <code>data-kos.json</code> terbaru lalu timpa file lama di folder proyekmu.
+                            </p>
+                        </div>
+                        <button type="button" id="btn-export-json" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-colors cursor-pointer">
+                            Download data-kos.json Terbaru
+                        </button>
+                        <button type="button" id="btn-export-backup" class="w-full py-2.5 px-4 bg-gray-900 hover:bg-gray-800 text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer">
+                            Backup Semua Data Admin (.json)
+                        </button>
+                        <div class="pt-4 border-t border-gray-200 space-y-2">
+                            <p class="text-xs text-gray-500">Kembalikan perubahan lokal (pengajuan, edit, voucher, pesan) ke kondisi awal:</p>
+                            <button type="button" id="btn-reset-demo" class="w-full py-2 px-4 bg-red-50 hover:bg-red-700 hover:text-white text-red-600 border border-red-200 text-xs font-semibold rounded-xl transition-colors cursor-pointer">
+                                Reset Data Demo Lokal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL SETUJUI PENGAJUAN ==================== -->
+    <div id="approve-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl border border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h3 class="font-outfit font-bold text-lg text-gray-900">Setujui &amp; Tayangkan Kos</h3>
+                <button type="button" id="close-approve-btn" class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <form id="approve-form" class="p-6 space-y-4">
+                <input type="hidden" id="approve-id">
+                <p id="approve-nama-info" class="text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5"></p>
+                <div>
+                    <label for="approve-gambar" class="block text-xs font-semibold text-gray-700 mb-1">Link Foto Kos (kosongkan untuk foto default)</label>
+                    <input type="url" id="approve-gambar" placeholder="https://..." class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="approve-rating" class="block text-xs font-semibold text-gray-700 mb-1">Rating Awal (1 - 5)</label>
+                        <input type="number" id="approve-rating" min="1" max="5" step="0.1" value="4.5" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="approve-lat" class="block text-xs font-semibold text-gray-700 mb-1">Lat (opsional)</label>
+                            <input type="text" id="approve-lat" placeholder="-6.9932" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="approve-lng" class="block text-xs font-semibold text-gray-700 mb-1">Lng (opsional)</label>
+                            <input type="text" id="approve-lng" placeholder="109.1376" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
+                    <button type="button" id="btn-cancel-approve" class="px-4 py-2 bg-gray-100 hover:bg-gray-100 text-gray-700 text-xs sm:text-sm font-semibold rounded-xl cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm cursor-pointer">Tayangkan ke Katalog</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TOLAK PENGAJUAN ==================== -->
+    <div id="reject-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h3 class="font-outfit font-bold text-lg text-gray-900">Tolak Pengajuan Kos</h3>
+                <button type="button" id="close-reject-btn" class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <form id="reject-form" class="p-6 space-y-4">
+                <input type="hidden" id="reject-id">
+                <p id="reject-nama-info" class="text-xs sm:text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+                <div>
+                    <label for="reject-alasan" class="block text-xs font-semibold text-gray-700 mb-1">Alasan Penolakan (opsional)</label>
+                    <textarea id="reject-alasan" rows="3" placeholder="Contoh: Alamat berada di luar area Slawi & Tegal atau data belum lengkap." class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
+                    <button type="button" id="btn-cancel-reject" class="px-4 py-2 bg-gray-100 hover:bg-gray-100 text-gray-700 text-xs sm:text-sm font-semibold rounded-xl cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm cursor-pointer">Konfirmasi Tolak</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TAMBAH / EDIT KOS ==================== -->
+    <div id="kos-admin-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl border border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h3 id="kos-admin-modal-title" class="font-outfit font-bold text-lg text-gray-900">Tambah Kos Baru</h3>
+                <button type="button" id="close-kos-admin-btn" class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <form id="kos-admin-form" class="p-6 space-y-4">
+                <input type="hidden" id="kos-edit-id">
+                <input type="hidden" id="kos-edit-sumber">
+
+                <div>
+                    <label for="kos-nama" class="block text-xs font-semibold text-gray-700 mb-1">Nama Kos</label>
+                    <input type="text" id="kos-nama" required class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="kos-tipe" class="block text-xs font-semibold text-gray-700 mb-1">Tipe</label>
+                        <select id="kos-tipe" class="w-full px-3.5 py-2 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer">
+                            <option value="Putra">Putra</option>
+                            <option value="Putri">Putri</option>
+                            <option value="Campur">Campur</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="kos-kampus" class="block text-xs font-semibold text-gray-700 mb-1">Kampus</label>
+                        <select id="kos-kampus" class="w-full px-3.5 py-2 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer">
+                            <option value="Universitas Bhamada Slawi">Universitas Bhamada Slawi</option>
+                            <option value="Universitas Harkat Negeri">Universitas Harkat Negeri</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="kos-kota" class="block text-xs font-semibold text-gray-700 mb-1">Kota</label>
+                        <select id="kos-kota" class="w-full px-3.5 py-2 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 cursor-pointer">
+                            <option value="Slawi">Slawi</option>
+                            <option value="Tegal">Tegal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="kos-alamat" class="block text-xs font-semibold text-gray-700 mb-1">Alamat Lengkap</label>
+                    <input type="text" id="kos-alamat" required class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label for="kos-pemilik" class="block text-xs font-semibold text-gray-700 mb-1">Pemilik &amp; Nomor WA</label>
+                        <input type="text" id="kos-pemilik" required placeholder="Contoh: Ibu Siti (0812-3456-7890)" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="kos-sisa" class="block text-xs font-semibold text-gray-700 mb-1">Sisa Kamar</label>
+                        <input type="number" id="kos-sisa" min="0" required class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                        <label for="kos-harga-jam" class="block text-xs font-semibold text-gray-700 mb-1">Harga / Jam (Rp)</label>
+                        <input type="number" id="kos-harga-jam" min="0" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="kos-harga-bulan" class="block text-xs font-semibold text-gray-700 mb-1">Harga / Bulan (Rp)</label>
+                        <input type="number" id="kos-harga-bulan" min="0" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="kos-harga-tahun" class="block text-xs font-semibold text-gray-700 mb-1">Harga / Tahun (Rp)</label>
+                        <input type="number" id="kos-harga-tahun" min="0" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="kos-diskon" class="block text-xs font-semibold text-gray-700 mb-1">Diskon Promo (%)</label>
+                        <input type="number" id="kos-diskon" min="0" max="100" value="0" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="kos-rating" class="block text-xs font-semibold text-gray-700 mb-1">Rating (1 - 5)</label>
+                        <input type="number" id="kos-rating" min="1" max="5" step="0.1" value="4.5" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="kos-lat" class="block text-xs font-semibold text-gray-700 mb-1">Latitude (opsional)</label>
+                        <input type="text" id="kos-lat" placeholder="-6.9932" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="kos-lng" class="block text-xs font-semibold text-gray-700 mb-1">Longitude (opsional)</label>
+                        <input type="text" id="kos-lng" placeholder="109.1376" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="kos-fasilitas" class="block text-xs font-semibold text-gray-700 mb-1">Fasilitas (pisahkan dengan koma)</label>
+                    <input type="text" id="kos-fasilitas" placeholder="Wi-Fi, AC, Kamar Mandi Dalam, Parkir Motor" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <div>
+                    <label for="kos-gambar" class="block text-xs font-semibold text-gray-700 mb-1">Link Foto Kos (opsional)</label>
+                    <input type="url" id="kos-gambar" placeholder="https://..." class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <div>
+                    <label for="kos-deskripsi" class="block text-xs font-semibold text-gray-700 mb-1">Deskripsi</label>
+                    <textarea id="kos-deskripsi" rows="3" required class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <p id="kos-admin-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
+                    <button type="button" id="btn-cancel-kos-admin" class="px-4 py-2 bg-gray-100 hover:bg-gray-100 text-gray-700 text-xs sm:text-sm font-semibold rounded-xl cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm cursor-pointer">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="admin-toast" class="hidden fixed z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold text-white bg-gray-900" style="bottom: 20px; right: 20px;"></div>
+
+    <script src="./admin.js"></script>
+</body>
+</html>

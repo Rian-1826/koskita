@@ -154,7 +154,7 @@ window.addEventListener('scroll', updateActiveNav); // Jalankan pengecekan setia
 updateActiveNav();                                  // Jalankan langsung 1x saat halaman pertama kali dibuka
 
 // ========================
-// 4. Muat Data JSON & Render Kartu Kos
+// 4. Muat Data JSON & Render Kartu Kos (Sinkron dengan Admin)
 // ========================
 const kosGrid = document.getElementById('kos-grid');               // Wadah grid tempat kartu kos ditampilkan
 const kosCount = document.getElementById('kos-count');             // Angka jumlah kos yang tampil
@@ -163,8 +163,15 @@ const loadingState = document.getElementById('loading-state');     // Kotak anim
 const errorState = document.getElementById('error-state');         // Kotak pesan saat gagal memuat JSON
 const retryFetchBtn = document.getElementById('retry-fetch-btn');  // Tombol muat ulang data JSON
 
+// Kunci penyimpanan localStorage (selaras dengan admin.js)
 const FAVORIT_STORAGE_KEY = 'koskita_favorit';
-let allKosData = []; // Variabel penampung seluruh data kos dari JSON
+const PENGAJUAN_STORAGE_KEY = 'koskita_pengajuan';
+const CUSTOM_KOS_STORAGE_KEY = 'koskita_custom_kos';
+const OVERRIDES_STORAGE_KEY = 'koskita_kos_overrides';
+const VOUCHERS_STORAGE_KEY = 'koskita_vouchers';
+const PESAN_STORAGE_KEY = 'koskita_pesan';
+
+let allKosData = []; // Variabel penampung gabungan data JSON + perubahan admin
 
 // Ambil daftar ID kos favorit dari localStorage
 function getFavoritKos() {
@@ -177,7 +184,17 @@ function getFavoritKos() {
 
 // Fungsi bantu untuk mengubah angka (misal: 830000) menjadi format "Rp 830.000"
 function formatRupiah(angka) {
-  return 'Rp ' + Number(angka).toLocaleString('id-ID');
+  return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
+}
+
+// Fungsi bantu untuk mengamankan teks sebelum dirender ke HTML
+function escapeHtml(teks) {
+  return String(teks ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
 }
 
 // Fungsi bantu untuk mengambil harga sesuai durasi & menghitung potongan diskonPersen
@@ -217,7 +234,7 @@ function renderKos(dataKos, durasiPilihan = 'semua') {
   kosGrid.innerHTML = dataKos
     .map((kos) => {
       const { durasi, hargaNormal, hargaAkhir, diskon } = getInfoHarga(kos, durasiPilihan);
-      const isFavorit = daftarFavorit.includes(kos.id);
+      const isFavorit = daftarFavorit.includes(Number(kos.id));
 
       // Badge diskon di pojok kiri bawah foto (muncul jika diskonPersen > 0)
       const badgeDiskon =
@@ -237,7 +254,7 @@ function renderKos(dataKos, durasiPilihan = 'semua') {
         .slice(0, 3)
         .map(
           (item) =>
-            `<span class="px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">${item}</span>`
+            `<span class="px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">${escapeHtml(item)}</span>`
         )
         .join('');
       const sisaFasilitas =
@@ -249,13 +266,13 @@ function renderKos(dataKos, durasiPilihan = 'semua') {
         <article class="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-200 transition-all duration-300 flex flex-col">
           <!-- Foto Kos, Badge & Tombol Favorit -->
           <div class="relative h-48 bg-gray-100 overflow-hidden">
-            <img src="${kos.gambar}" alt="${kos.nama}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <img src="${escapeHtml(kos.gambar || '')}" alt="${escapeHtml(kos.nama)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <span class="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-gray-800 text-xs font-semibold rounded-lg shadow-xs">
-              ${kos.tipe}
+              ${escapeHtml(kos.tipe)}
             </span>
 
             <!-- Tombol Hati Simpan Favorit -->
-            <button type="button" data-id="${kos.id}" aria-label="Simpan ke Favorit" class="favorit-card-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-90 cursor-pointer">
+            <button type="button" data-id="${escapeHtml(kos.id)}" aria-label="Simpan ke Favorit" class="favorit-card-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-90 cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" fill="${isFavorit ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-4.5 ${isFavorit ? 'text-red-500' : 'text-gray-600 hover:text-red-500'} transition-colors">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
               </svg>
@@ -269,24 +286,24 @@ function renderKos(dataKos, durasiPilihan = 'semua') {
             <div>
               <!-- Nama Kampus & Rating -->
               <div class="flex items-center justify-between gap-2">
-                <p class="text-xs font-semibold text-emerald-600 line-clamp-1">${kos.kampus}</p>
+                <p class="text-xs font-semibold text-emerald-600 line-clamp-1">${escapeHtml(kos.kampus)}</p>
                 ${
                   kos.rating
-                    ? `<span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 shrink-0">&#9733; ${kos.rating}</span>`
+                    ? `<span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 shrink-0">&#9733; ${escapeHtml(kos.rating)}</span>`
                     : ''
                 }
               </div>
 
               <!-- Nama Kos -->
               <h3 class="mt-1 font-outfit font-bold text-lg text-gray-900 group-hover:text-emerald-600 transition-colors line-clamp-1">
-                ${kos.nama}
+                ${escapeHtml(kos.nama)}
               </h3>
 
               <!-- Alamat & Sisa Kamar -->
-              <p class="mt-0.5 text-xs text-gray-500 line-clamp-1">${kos.alamat}</p>
+              <p class="mt-0.5 text-xs text-gray-500 line-clamp-1">${escapeHtml(kos.alamat)}</p>
               ${
                 kos.sisaKamar != null
-                  ? `<p class="mt-1.5 text-xs font-medium text-gray-600">Tersedia <span class="font-semibold text-emerald-700">${kos.sisaKamar} kamar</span></p>`
+                  ? `<p class="mt-1.5 text-xs font-medium text-gray-600">Tersedia <span class="font-semibold text-emerald-700">${escapeHtml(kos.sisaKamar)} kamar</span></p>`
                   : ''
               }
 
@@ -307,7 +324,7 @@ function renderKos(dataKos, durasiPilihan = 'semua') {
                 </div>
               </div>
 
-              <button type="button" data-id="${kos.id}" class="pesan-btn px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer shrink-0">
+              <button type="button" data-id="${escapeHtml(kos.id)}" class="pesan-btn px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer shrink-0">
                 Pesan Kos
               </button>
             </div>
@@ -332,9 +349,37 @@ async function loadKosData() {
       throw new Error(`Gagal memuat data (Status: ${response.status})`);
     }
 
-    allKosData = await response.json(); // Simpan hasil JSON ke variabel global
+    const dataJson = await response.json();
+    let overrides = {};
+    let customKos = [];
+
+    try {
+      overrides = JSON.parse(localStorage.getItem(OVERRIDES_STORAGE_KEY) || '{}') || {};
+    } catch {
+      overrides = {};
+    }
+
+    try {
+      customKos = JSON.parse(localStorage.getItem(CUSTOM_KOS_STORAGE_KEY) || '[]') || [];
+    } catch {
+      customKos = [];
+    }
+
+    // Gabungkan perubahan edit/hapus dari admin ke data dasar JSON
+    const jsonMerged = dataJson
+      .filter((kos) => !(overrides[String(kos.id)] && overrides[String(kos.id)].deleted))
+      .map((kos) => {
+        const ov = overrides[String(kos.id)];
+        return ov
+          ? { ...kos, ...ov, harga: { ...(kos.harga || {}), ...(ov.harga || {}) } }
+          : kos;
+      });
+
+    // Gabungkan kos baru yang disetujui/ditambah admin dan sembunyikan yang nonaktif
+    allKosData = [...customKos, ...jsonMerged].filter((kos) => kos.aktif !== false);
+
     loadingState.classList.add('hidden');
-    renderKos(allKosData);              // Tampilkan semua kos ke layar
+    renderKos(allKosData);              // Tampilkan semua kos aktif ke layar
     renderFavoritDrawer();              // Perbarui isi & angka ikon hati favorit di navbar
   } catch (error) {
     console.error('Error memuat JSON:', error);
@@ -372,14 +417,14 @@ function applyFilters() {
     // 1. Cek kecocokan kata kunci (nama kos, kampus, kota, alamat, atau fasilitas)
     const cocokKataKunci =
       kataKunci === '' ||
-      kos.nama.toLowerCase().includes(kataKunci) ||
-      kos.kampus.toLowerCase().includes(kataKunci) ||
+      (kos.nama || '').toLowerCase().includes(kataKunci) ||
+      (kos.kampus || '').toLowerCase().includes(kataKunci) ||
       (kos.kota && kos.kota.toLowerCase().includes(kataKunci)) ||
-      kos.alamat.toLowerCase().includes(kataKunci) ||
+      (kos.alamat || '').toLowerCase().includes(kataKunci) ||
       (kos.fasilitas || []).some((f) => f.toLowerCase().includes(kataKunci));
 
     // 2. Cek kecocokan kampus ('all', 'bhamada', 'harkat')
-    const namaKampus = kos.kampus.toLowerCase();
+    const namaKampus = (kos.kampus || '').toLowerCase();
     const cocokKampus =
       selectedCampus === 'all' ||
       (selectedCampus === 'bhamada' && namaKampus.includes('bhamada')) ||
@@ -387,7 +432,7 @@ function applyFilters() {
 
     // 3. Cek kecocokan tipe kos ('semua', 'putra', 'putri', 'campur')
     const cocokTipe =
-      selectedType === 'semua' || kos.tipe.toLowerCase() === selectedType;
+      selectedType === 'semua' || (kos.tipe || '').toLowerCase() === selectedType;
 
     // 4. Cek ketersediaan durasi sewa ('semua', 'jam', 'bulan', 'tahun')
     const cocokDurasi =
@@ -542,10 +587,13 @@ copyCodeButtons.forEach((btn) => {
 });
 
 // ========================
-// 7. Modal Detail Kos, Validasi Voucher & Pemesanan WhatsApp
+// 7. Modal Detail Kos, Validasi Voucher (Sinkron Admin) & Pemesanan WhatsApp
 // ========================
 const kosModal = document.getElementById('kos-modal');
 const closeModalBtn = document.getElementById('close-modal-btn');
+const modalMapsLink = document.getElementById('modal-maps-link');
+const modalMapWrap = document.getElementById('modal-map-wrap');
+const modalMapFrame = document.getElementById('modal-map-frame');
 const modalDurasiSelect = document.getElementById('modal-durasi');
 const modalJumlahSelect = document.getElementById('modal-jumlah');
 const bookingNameInput = document.getElementById('booking-name');
@@ -557,27 +605,39 @@ const btnPesanWa = document.getElementById('btn-pesan-wa');
 let kosTerpilih = null;    // Menyimpan objek data kos yang sedang dibuka di modal
 let kodeVoucherAktif = ''; // Menyimpan kode voucher valid yang sedang dipakai
 
-// Daftar aturan voucher yang sesuai dengan Section 3
-const DAFTAR_VOUCHER = {
+// Voucher bawaan jika admin belum pernah menyimpan perubahan ke localStorage
+const DEFAULT_VOUCHER = {
   MABAHAMAT: {
     tipe: 'nominal',
     nilai: 100000,
     syaratDurasi: 'bulan',
-    keterangan: 'Potongan Rp 100.000 (khusus sewa bulanan)'
+    keterangan: 'Potongan Rp 100.000 (khusus sewa bulanan)',
+    aktif: true
   },
   SEWATAHUN15: {
     tipe: 'persen',
     nilai: 15,
     syaratDurasi: 'tahun',
-    keterangan: 'Diskon tambahan 15% (khusus sewa tahunan)'
+    keterangan: 'Diskon tambahan 15% (khusus sewa tahunan)',
+    aktif: true
   },
   KOSKITA50: {
     tipe: 'nominal',
     nilai: 50000,
     syaratDurasi: 'semua',
-    keterangan: 'Potongan langsung Rp 50.000'
+    keterangan: 'Potongan langsung Rp 50.000',
+    aktif: true
   }
 };
+
+function getDaftarVoucher() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(VOUCHERS_STORAGE_KEY));
+    return saved && typeof saved === 'object' ? saved : DEFAULT_VOUCHER;
+  } catch {
+    return DEFAULT_VOUCHER;
+  }
+}
 
 // Fungsi untuk mengisi pilihan lama sewa sesuai tipe durasi (1-20 jam, 1-11 bulan, 1-2 tahun)
 function isiOpsiJumlahDurasi(durasi) {
@@ -612,15 +672,21 @@ function hitungRincianModal() {
   const nominalDiskonKos = diskonPersen > 0 ? Math.round(hargaNormal * (diskonPersen / 100)) : 0;
   const hargaSetelahDiskonKos = hargaNormal - nominalDiskonKos;
 
-  // 2. Cek apakah kode voucher aktif masih memenuhi syarat durasi
+  // 2. Cek apakah kode voucher aktif masih tersedia, aktif, & memenuhi syarat durasi
   let nominalVoucher = 0;
-  if (kodeVoucherAktif && DAFTAR_VOUCHER[kodeVoucherAktif]) {
-    const voucher = DAFTAR_VOUCHER[kodeVoucherAktif];
+  const daftarVoucherAktif = getDaftarVoucher();
+  if (kodeVoucherAktif && daftarVoucherAktif[kodeVoucherAktif]) {
+    const voucher = daftarVoucherAktif[kodeVoucherAktif];
 
-    if (voucher.syaratDurasi !== 'semua' && voucher.syaratDurasi !== durasi) {
+    if (voucher.aktif === false) {
+      kodeVoucherAktif = '';
+      redeemMsg.textContent = `Kode ${redeemInput.value.trim().toUpperCase()} sedang tidak aktif.`;
+      redeemMsg.className = 'text-xs mt-1.5 font-medium text-red-600';
+      redeemMsg.classList.remove('hidden');
+    } else if (voucher.syaratDurasi !== 'semua' && voucher.syaratDurasi !== durasi) {
       // Batalkan voucher jika pengguna mengganti durasi ke yang tidak sesuai syarat
       kodeVoucherAktif = '';
-      redeemMsg.textContent = `Kode ${redeemInput.value.toUpperCase()} hanya berlaku untuk durasi ${voucher.syaratDurasi}.`;
+      redeemMsg.textContent = `Kode ${redeemInput.value.trim().toUpperCase()} hanya berlaku untuk durasi ${voucher.syaratDurasi}.`;
       redeemMsg.className = 'text-xs mt-1.5 font-medium text-red-600';
       redeemMsg.classList.remove('hidden');
     } else {
@@ -629,6 +695,8 @@ function hitungRincianModal() {
           ? Math.round(hargaSetelahDiskonKos * (voucher.nilai / 100))
           : voucher.nilai;
     }
+  } else if (kodeVoucherAktif) {
+    kodeVoucherAktif = '';
   }
 
   const totalAkhir = Math.max(0, hargaSetelahDiskonKos - nominalVoucher);
@@ -661,9 +729,16 @@ function hitungRincianModal() {
   document.getElementById('modal-total-harga').textContent = formatRupiah(totalAkhir);
 }
 
+// Fungsi bantu ubah nilai koordinat menjadi angka valid (mendukung koma maupun titik)
+function parseKoordinat(val) {
+  if (val == null || String(val).trim() === '') return null;
+  const num = Number(String(val).trim().replace(',', '.'));
+  return Number.isFinite(num) ? num : null;
+}
+
 // Fungsi untuk membuka modal dan mengisi seluruh detail kos berdasarkan ID
 function bukaModalKos(idKos) {
-  kosTerpilih = allKosData.find((item) => item.id === idKos);
+  kosTerpilih = allKosData.find((item) => Number(item.id) === Number(idKos));
   if (!kosTerpilih) return;
 
   // Reset input form pemesanan tiap kali membuka kos baru
@@ -672,20 +747,52 @@ function bukaModalKos(idKos) {
   redeemMsg.classList.add('hidden');
 
   // Isi data detail kos
-  document.getElementById('modal-img').src = kosTerpilih.gambar;
-  document.getElementById('modal-img').alt = kosTerpilih.nama;
-  document.getElementById('modal-tipe').textContent = kosTerpilih.tipe;
-  document.getElementById('modal-kampus').textContent = kosTerpilih.kampus;
+  document.getElementById('modal-img').src = kosTerpilih.gambar || '';
+  document.getElementById('modal-img').alt = kosTerpilih.nama || 'Foto Kos';
+  document.getElementById('modal-tipe').textContent = kosTerpilih.tipe || '-';
+  document.getElementById('modal-kampus').textContent = kosTerpilih.kampus || '-';
   document.getElementById('modal-rating').textContent = kosTerpilih.rating ? `★ ${kosTerpilih.rating}` : '';
-  document.getElementById('modal-title').textContent = kosTerpilih.nama;
-  document.getElementById('modal-alamat').textContent = kosTerpilih.alamat;
+  document.getElementById('modal-title').textContent = kosTerpilih.nama || '-';
+  document.getElementById('modal-alamat').textContent = kosTerpilih.alamat || '-';
+
+  // Tampilkan link & peta Google Maps (cek lat/lng, koordinat.lat/lng, atau fallback alamat)
+  const lat = parseKoordinat(kosTerpilih.lat ?? kosTerpilih.latitude ?? kosTerpilih.koordinat?.lat);
+  const lng = parseKoordinat(kosTerpilih.lng ?? kosTerpilih.longitude ?? kosTerpilih.koordinat?.lng);
+
+  const mapQuery =
+    lat != null && lng != null
+      ? `${lat},${lng}`
+      : [kosTerpilih.nama, kosTerpilih.alamat, kosTerpilih.kota].filter(Boolean).join(', ');
+
+  if (mapQuery) {
+    if (modalMapsLink) {
+      modalMapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+      modalMapsLink.classList.remove('hidden');
+      modalMapsLink.classList.add('inline-flex');
+    }
+    if (modalMapWrap && modalMapFrame) {
+      modalMapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`;
+      modalMapWrap.classList.remove('hidden');
+    }
+  } else {
+    if (modalMapsLink) {
+      modalMapsLink.href = '#';
+      modalMapsLink.classList.add('hidden');
+      modalMapsLink.classList.remove('inline-flex');
+    }
+    if (modalMapWrap && modalMapFrame) {
+      modalMapFrame.removeAttribute('src');
+      modalMapWrap.classList.add('hidden');
+    }
+  }
+
   document.getElementById('modal-deskripsi').textContent = kosTerpilih.deskripsi || '-';
   document.getElementById('modal-pemilik').textContent = kosTerpilih.pemilik || '-';
   document.getElementById('modal-sisa').textContent = `Tersedia ${kosTerpilih.sisaKamar ?? 0} kamar`;
 
   // Cetak semua fasilitas kos
   document.getElementById('modal-fasilitas').innerHTML = (kosTerpilih.fasilitas || [])
-    .map((f) => `<span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-md">${f}</span>`)
+    .map((f) => `<span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-md">${escapeHtml(f)}</span>`)
     .join('');
 
   // Tampilkan opsi durasi sewa HANYA yang tersedia di data harga kos ini
@@ -725,6 +832,9 @@ function bukaModalKos(idKos) {
 function tutupModalKos() {
   kosModal.classList.add('hidden');
   kosModal.classList.remove('flex');
+  if (modalMapFrame) {
+    modalMapFrame.removeAttribute('src'); // Kosongkan iframe agar tidak menyimpan peta lama
+  }
 }
 
 closeModalBtn.addEventListener('click', tutupModalKos);
@@ -778,7 +888,7 @@ modalJumlahSelect.addEventListener('change', hitungRincianModal);
 // Validasi kode redeem saat tombol "Pakai Kode" diklik
 applyRedeemBtn.addEventListener('click', () => {
   const inputKode = redeemInput.value.trim().toUpperCase();
-  const voucher = DAFTAR_VOUCHER[inputKode];
+  const voucher = getDaftarVoucher()[inputKode];
   const durasiSaatIni = modalDurasiSelect.value;
 
   if (!inputKode) {
@@ -791,6 +901,15 @@ applyRedeemBtn.addEventListener('click', () => {
   if (!voucher) {
     kodeVoucherAktif = '';
     redeemMsg.textContent = 'Kode voucher tidak ditemukan.';
+    redeemMsg.className = 'text-xs mt-1.5 font-medium text-red-600';
+    redeemMsg.classList.remove('hidden');
+    hitungRincianModal();
+    return;
+  }
+
+  if (voucher.aktif === false) {
+    kodeVoucherAktif = '';
+    redeemMsg.textContent = `Kode ${inputKode} sedang tidak aktif.`;
     redeemMsg.className = 'text-xs mt-1.5 font-medium text-red-600';
     redeemMsg.classList.remove('hidden');
     hitungRincianModal();
@@ -829,11 +948,14 @@ btnPesanWa.addEventListener('click', () => {
   const jumlah = Number(modalJumlahSelect.value) || 1;
   const totalBayar = document.getElementById('modal-total-harga').textContent;
 
-  // Ambil nomor HP dari teks "Bapak Kurniawan (0813-5566-7788)" -> "6281355667788"
-  const matchNomor = (kosTerpilih.pemilik || '').match(/08[\d-]+/);
-  const nomorWa = matchNomor
-    ? '62' + matchNomor[0].replace(/\D/g, '').slice(1)
-    : '6281200000000';
+  // Ambil nomor HP dari teks pemilik (mendukung 08xx maupun +628xx)
+  const matchNomor = (kosTerpilih.pemilik || '').match(/(?:\+?62|0)8[\d\s-]{7,15}/);
+  let nomorWa = '6281200000000';
+  if (matchNomor) {
+    let digits = matchNomor[0].replace(/\D/g, '');
+    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+    nomorWa = digits;
+  }
 
   const teksPesan = [
     `Halo *${kosTerpilih.pemilik}*, saya *${namaPemesan}* ingin memesan kamar kos melalui *KosKita*:`,
@@ -881,7 +1003,7 @@ function tutupFavoritDrawer() {
 function renderFavoritDrawer() {
   const daftarId = getFavoritKos();
   const itemFavorit = daftarId
-    .map((id) => allKosData.find((kos) => kos.id === id))
+    .map((id) => allKosData.find((kos) => Number(kos.id) === Number(id)))
     .filter(Boolean);
 
   // Update angka di ikon hati navbar & judul drawer
@@ -916,16 +1038,16 @@ function renderFavoritDrawer() {
       const { durasi, hargaAkhir } = getInfoHarga(kos, 'bulan');
       return `
         <div class="flex gap-3 p-3 bg-gray-50 border border-gray-200 rounded-xl">
-          <img src="${kos.gambar}" alt="${kos.nama}" class="w-16 h-16 rounded-lg object-cover shrink-0">
+          <img src="${escapeHtml(kos.gambar || '')}" alt="${escapeHtml(kos.nama)}" class="w-16 h-16 rounded-lg object-cover shrink-0">
           <div class="flex-1 min-w-0">
-            <p class="text-[11px] font-semibold text-emerald-600 truncate">${kos.tipe} &bull; ${kos.kampus}</p>
-            <h4 class="font-outfit font-bold text-sm text-gray-900 truncate">${kos.nama}</h4>
+            <p class="text-[11px] font-semibold text-emerald-600 truncate">${escapeHtml(kos.tipe)} &bull; ${escapeHtml(kos.kampus)}</p>
+            <h4 class="font-outfit font-bold text-sm text-gray-900 truncate">${escapeHtml(kos.nama)}</h4>
             <p class="text-xs font-bold text-emerald-700 mt-0.5">${formatRupiah(hargaAkhir)} <span class="font-normal text-gray-500">/ ${durasi}</span></p>
             <div class="mt-2 flex items-center gap-2">
-              <button type="button" data-id="${kos.id}" class="open-favorit-modal px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold rounded-lg transition-colors cursor-pointer">
+              <button type="button" data-id="${escapeHtml(kos.id)}" class="open-favorit-modal px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold rounded-lg transition-colors cursor-pointer">
                 Lihat &amp; Pesan
               </button>
-              <button type="button" data-id="${kos.id}" class="remove-favorit-item px-2 py-1 text-red-600 hover:bg-red-50 text-[11px] font-medium rounded-lg transition-colors cursor-pointer">
+              <button type="button" data-id="${escapeHtml(kos.id)}" class="remove-favorit-item px-2 py-1 text-red-600 hover:bg-red-50 text-[11px] font-medium rounded-lg transition-colors cursor-pointer">
                 Hapus
               </button>
             </div>
@@ -945,6 +1067,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (!kosModal.classList.contains('hidden')) tutupModalKos();
     if (!favoritOverlay.classList.contains('hidden')) tutupFavoritDrawer();
+    if (daftarKosModal && !daftarKosModal.classList.contains('hidden')) tutupDaftarKosModal();
   }
 });
 
@@ -1013,11 +1136,12 @@ faqItems.forEach((item) => {
 });
 
 // ==========================
-// 10. Form Kontak Singkat (Section 5)
+// 10. Form Kontak Singkat (Section 5 - Sinkron ke Admin)
 // ==========================
 const contactForm = document.getElementById('contact-form');
 const contactName = document.getElementById('contact-name');
 const contactWa = document.getElementById('contact-wa');
+const contactMessage = document.getElementById('contact-message');
 const contactFeedback = document.getElementById('contact-feedback');
 
 contactForm.addEventListener('submit', (e) => {
@@ -1025,6 +1149,28 @@ contactForm.addEventListener('submit', (e) => {
 
   const nama = contactName.value.trim();
   const wa = contactWa.value.trim();
+  const pesan = contactMessage ? contactMessage.value.trim() : '';
+
+  let daftarPesan = [];
+  try {
+    daftarPesan = JSON.parse(localStorage.getItem(PESAN_STORAGE_KEY) || '[]') || [];
+  } catch {
+    daftarPesan = [];
+  }
+
+  daftarPesan.unshift({
+    id: `MSG-${String(Date.now()).slice(-6)}`,
+    nama,
+    wa,
+    pesan,
+    tanggal: new Date().toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }),
+    status: 'Belum Dibaca'
+  });
+  localStorage.setItem(PESAN_STORAGE_KEY, JSON.stringify(daftarPesan));
 
   contactFeedback.textContent = `Terima kasih, ${nama}! Pesanmu telah terkirim. Admin KosKita akan segera menghubungimu ke nomor ${wa}.`;
   contactFeedback.classList.remove('hidden');
@@ -1034,3 +1180,275 @@ contactForm.addEventListener('submit', (e) => {
     contactFeedback.classList.add('hidden');
   }, 6000);
 });
+
+// ==========================
+// 11. Modal Pendaftaran Kos (Menunggu Tinjauan Tim)
+// ==========================
+const ADMIN_WA_NUMBER = '6281234567890'; // Sama dengan nomor Admin KosKita di Section 5
+
+const openDaftarKosBtns = document.querySelectorAll('.open-daftar-kos-btn');
+const daftarKosModal = document.getElementById('daftar-kos-modal');
+const closeDaftarKosBtn = document.getElementById('close-daftar-kos-btn');
+const tabDaftarFormBtn = document.getElementById('tab-daftar-form');
+const tabDaftarRiwayatBtn = document.getElementById('tab-daftar-riwayat');
+const daftarRiwayatCount = document.getElementById('daftar-riwayat-count');
+const daftarPanelForm = document.getElementById('daftar-panel-form');
+const daftarPanelSuccess = document.getElementById('daftar-panel-success');
+const daftarPanelRiwayat = document.getElementById('daftar-panel-riwayat');
+const daftarKosForm = document.getElementById('daftar-kos-form');
+const daftarFormError = document.getElementById('daftar-form-error');
+const btnKirimWaPengajuan = document.getElementById('btn-kirim-wa-pengajuan');
+const btnLihatRiwayat = document.getElementById('btn-lihat-riwayat');
+const btnDaftarLagi = document.getElementById('btn-daftar-lagi');
+const btnSelesaiDaftar = document.getElementById('btn-selesai-daftar');
+const riwayatPengajuanList = document.getElementById('riwayat-pengajuan-list');
+
+// Ambil daftar pengajuan kos yang tersimpan di localStorage
+function getPengajuanKos() {
+  try {
+    return JSON.parse(localStorage.getItem(PENGAJUAN_STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+// Susun URL WhatsApp ke Admin KosKita berisi ringkasan pengajuan kos baru
+function buatUrlWaPengajuan(item) {
+  const rincianHarga = [
+    item.harga?.jam ? `Jam: ${formatRupiah(item.harga.jam)}` : null,
+    item.harga?.bulan ? `Bulan: ${formatRupiah(item.harga.bulan)}` : null,
+    item.harga?.tahun ? `Tahun: ${formatRupiah(item.harga.tahun)}` : null
+  ]
+    .filter(Boolean)
+    .join(', ');
+
+  const teks = [
+    `Halo *Admin KosKita*, saya baru mengirim pengajuan pendaftaran kos untuk ditinjau:`,
+    ``,
+    `• *Kode Pengajuan:* ${item.id}`,
+    `• *Nama Kos:* ${item.nama}`,
+    `• *Tipe:* ${item.tipe}`,
+    `• *Kampus Terdekat:* ${item.kampus}`,
+    `• *Area / Kota:* ${item.kota}`,
+    `• *Alamat:* ${item.alamat}`,
+    `• *Pemilik:* ${item.pemilik}`,
+    `• *Sisa Kamar:* ${item.sisaKamar} kamar`,
+    `• *Harga:* ${rincianHarga || '-'}`,
+    item.diskonPersen > 0 ? `• *Diskon Promo:* ${item.diskonPersen}%` : null,
+    item.fasilitas?.length ? `• *Fasilitas:* ${item.fasilitas.join(', ')}` : null,
+    item.lokasiMaps ? `• *Maps / Koordinat:* ${item.lokasiMaps}` : null,
+    item.gambar ? `• *Link Foto:* ${item.gambar}` : null,
+    `• *Deskripsi:* ${item.deskripsi}`,
+    ``,
+    `Mohon bantuannya untuk ditinjau. Terima kasih.`
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(teks)}`;
+}
+
+// Atur tab aktif di dalam modal pendaftaran kos ('form' | 'riwayat' | 'success')
+function switchDaftarPanel(panel) {
+  daftarPanelForm.classList.toggle('hidden', panel !== 'form');
+  daftarPanelSuccess.classList.toggle('hidden', panel !== 'success');
+  daftarPanelRiwayat.classList.toggle('hidden', panel !== 'riwayat');
+
+  if (panel === 'riwayat') {
+    tabDaftarRiwayatBtn.classList.remove('text-gray-600', 'font-medium', 'hover:bg-gray-100');
+    tabDaftarRiwayatBtn.classList.add('bg-emerald-600', 'text-white', 'font-semibold', 'shadow-sm');
+    tabDaftarFormBtn.classList.remove('bg-emerald-600', 'text-white', 'font-semibold', 'shadow-sm');
+    tabDaftarFormBtn.classList.add('text-gray-600', 'font-medium', 'hover:bg-gray-100');
+    renderRiwayatPengajuan();
+  } else {
+    tabDaftarFormBtn.classList.remove('text-gray-600', 'font-medium', 'hover:bg-gray-100');
+    tabDaftarFormBtn.classList.add('bg-emerald-600', 'text-white', 'font-semibold', 'shadow-sm');
+    tabDaftarRiwayatBtn.classList.remove('bg-emerald-600', 'text-white', 'font-semibold', 'shadow-sm');
+    tabDaftarRiwayatBtn.classList.add('text-gray-600', 'font-medium', 'hover:bg-gray-100');
+  }
+}
+
+// Render daftar status pengajuan kos di tab "Status Pengajuan"
+function renderRiwayatPengajuan() {
+  const daftar = getPengajuanKos();
+  daftarRiwayatCount.textContent = daftar.length;
+
+  if (daftar.length === 0) {
+    riwayatPengajuanList.innerHTML = `
+      <div class="text-center py-12 px-4 bg-gray-50 border border-gray-200 rounded-xl">
+        <p class="font-outfit font-bold text-base text-gray-800">Belum ada pengajuan kos</p>
+        <p class="text-xs text-gray-500 mt-1">Isi Form Pendaftaran untuk mengajukan kos agar ditinjau tim KosKita.</p>
+      </div>
+    `;
+    return;
+  }
+
+  riwayatPengajuanList.innerHTML = daftar
+    .map((item) => {
+      const hargaUtama = item.harga?.bulan
+        ? `${formatRupiah(item.harga.bulan)} / bulan`
+        : item.harga?.tahun
+          ? `${formatRupiah(item.harga.tahun)} / tahun`
+          : item.harga?.jam
+            ? `${formatRupiah(item.harga.jam)} / jam`
+            : '-';
+
+      const badgeClass =
+        item.status === 'Disetujui'
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+          : item.status === 'Ditolak'
+            ? 'bg-red-50 border-red-200 text-red-700'
+            : 'bg-amber-50/50 border-amber-200 text-amber-700';
+
+      return `
+        <div class="p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-gray-500">${escapeHtml(item.id)} &bull; ${escapeHtml(item.tanggalPengajuan)}</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${badgeClass}">
+              ${escapeHtml(item.status)}
+            </span>
+          </div>
+          <div>
+            <h4 class="font-outfit font-bold text-base text-gray-900">${escapeHtml(item.nama)}</h4>
+            <p class="text-xs text-emerald-700 font-medium">${escapeHtml(item.tipe)} &bull; ${escapeHtml(item.kampus)}</p>
+            <p class="text-xs text-gray-500 mt-0.5">${escapeHtml(item.alamat)}</p>
+            ${item.catatanAdmin ? `<p class="mt-1 text-[11px] font-medium text-red-600">Catatan: ${escapeHtml(item.catatanAdmin)}</p>` : ''}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-200 text-xs">
+            <span class="font-semibold text-gray-800">${hargaUtama} <span class="font-normal text-gray-500">(${escapeHtml(item.sisaKamar)} kamar)</span></span>
+            <div class="flex items-center gap-2">
+              <a href="${buatUrlWaPengajuan(item)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold rounded-lg transition-colors">
+                Kirim ke WA
+              </a>
+              <button type="button" data-id="${escapeHtml(item.id)}" class="hapus-pengajuan-btn px-2 py-1 text-red-600 hover:bg-red-50 text-[11px] font-medium rounded-lg transition-colors cursor-pointer">
+                Hapus
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function bukaDaftarKosModal() {
+  closeMenu(); // Tutup drawer menu HP jika tombol ditekan dari menu mobile
+  daftarFormError.classList.add('hidden');
+  daftarRiwayatCount.textContent = getPengajuanKos().length;
+  switchDaftarPanel('form');
+  daftarKosModal.classList.remove('hidden');
+  daftarKosModal.classList.add('flex');
+}
+
+function tutupDaftarKosModal() {
+  daftarKosModal.classList.add('hidden');
+  daftarKosModal.classList.remove('flex');
+}
+
+openDaftarKosBtns.forEach((btn) => {
+  btn.addEventListener('click', bukaDaftarKosModal);
+});
+
+closeDaftarKosBtn.addEventListener('click', tutupDaftarKosModal);
+btnSelesaiDaftar.addEventListener('click', tutupDaftarKosModal);
+daftarKosModal.addEventListener('click', (e) => {
+  if (e.target === daftarKosModal) tutupDaftarKosModal();
+});
+
+tabDaftarFormBtn.addEventListener('click', () => switchDaftarPanel('form'));
+tabDaftarRiwayatBtn.addEventListener('click', () => switchDaftarPanel('riwayat'));
+btnLihatRiwayat.addEventListener('click', () => switchDaftarPanel('riwayat'));
+btnDaftarLagi.addEventListener('click', () => {
+  daftarFormError.classList.add('hidden');
+  switchDaftarPanel('form');
+});
+
+// Proses kirim pengajuan kos (disimpan sebagai antrean tinjauan, TIDAK langsung masuk katalog)
+daftarKosForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  daftarFormError.classList.add('hidden');
+
+  const hargaJamVal = Number(document.getElementById('daftar-harga-jam').value);
+  const hargaBulanVal = Number(document.getElementById('daftar-harga-bulan').value);
+  const hargaTahunVal = Number(document.getElementById('daftar-harga-tahun').value);
+  const diskonRaw = Number(document.getElementById('daftar-diskon').value) || 0;
+
+  const hargaJam = hargaJamVal > 0 ? Math.round(hargaJamVal) : null;
+  const hargaBulan = hargaBulanVal > 0 ? Math.round(hargaBulanVal) : null;
+  const hargaTahun = hargaTahunVal > 0 ? Math.round(hargaTahunVal) : null;
+
+  // Pastikan minimal 1 tarif durasi diisi
+  if (!hargaJam && !hargaBulan && !hargaTahun) {
+    daftarFormError.textContent = 'Isi minimal satu harga sewa (per jam, per bulan, atau per tahun).';
+    daftarFormError.classList.remove('hidden');
+    return;
+  }
+
+  // Kumpulkan fasilitas dari checkbox + input tambahan (dipisahkan koma)
+  const fasilitasCek = Array.from(document.querySelectorAll('.daftar-fasilitas-cb:checked')).map((el) => el.value);
+  const fasilitasLain = document
+    .getElementById('daftar-fasilitas-lain')
+    .value.split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const fasilitas = [...new Set([...fasilitasCek, ...fasilitasLain])];
+
+  const namaPemilik = document.getElementById('daftar-pemilik-nama').value.trim();
+  const waPemilik = document.getElementById('daftar-pemilik-wa').value.trim();
+
+  const pengajuanBaru = {
+    id: `REQ-${String(Date.now()).slice(-6)}`,
+    status: 'Menunggu Tinjauan',
+    tanggalPengajuan: new Date().toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }),
+    nama: document.getElementById('daftar-nama').value.trim(),
+    tipe: document.getElementById('daftar-tipe').value,
+    kampus: document.getElementById('daftar-kampus').value,
+    kota: document.getElementById('daftar-kota').value,
+    alamat: document.getElementById('daftar-alamat').value.trim(),
+    lokasiMaps: document.getElementById('daftar-maps').value.trim() || null,
+    pemilik: `${namaPemilik} (${waPemilik})`,
+    sisaKamar: Math.max(1, Number(document.getElementById('daftar-sisa').value) || 1),
+    harga: {
+      jam: hargaJam,
+      bulan: hargaBulan,
+      tahun: hargaTahun
+    },
+    diskonPersen: Math.min(100, Math.max(0, Math.round(diskonRaw))),
+    fasilitas,
+    gambar: document.getElementById('daftar-gambar').value.trim() || null,
+    deskripsi: document.getElementById('daftar-deskripsi').value.trim()
+  };
+
+  // Simpan di urutan paling atas pada localStorage
+  const daftarLama = getPengajuanKos();
+  daftarLama.unshift(pengajuanBaru);
+  localStorage.setItem(PENGAJUAN_STORAGE_KEY, JSON.stringify(daftarLama));
+  daftarRiwayatCount.textContent = daftarLama.length;
+
+  // Tampilkan informasi konfirmasi & siapkan link konfirmasi WA ke Admin
+  document.getElementById('success-nama-kos').textContent = pengajuanBaru.nama;
+  document.getElementById('success-kode-pengajuan').textContent = pengajuanBaru.id;
+  document.getElementById('success-detail-kos').textContent = `${pengajuanBaru.tipe} • ${pengajuanBaru.kampus} • ${pengajuanBaru.tanggalPengajuan}`;
+  btnKirimWaPengajuan.href = buatUrlWaPengajuan(pengajuanBaru);
+
+  daftarKosForm.reset();
+  switchDaftarPanel('success');
+});
+
+// Hapus satu item pengajuan dari daftar riwayat lokal
+riwayatPengajuanList.addEventListener('click', (e) => {
+  const btnHapus = e.target.closest('.hapus-pengajuan-btn');
+  if (!btnHapus) return;
+
+  const idHapus = btnHapus.dataset.id;
+  const sisa = getPengajuanKos().filter((item) => item.id !== idHapus);
+  localStorage.setItem(PENGAJUAN_STORAGE_KEY, JSON.stringify(sisa));
+  renderRiwayatPengajuan();
+});
+
+// Inisialisasi angka badge riwayat pengajuan saat halaman pertama kali dibuka
+daftarRiwayatCount.textContent = getPengajuanKos().length;
